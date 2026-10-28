@@ -1,0 +1,215 @@
+.cards__wrapper {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  padding: 0 var(--page-padding) 72px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2);
+  border-radius: 28px;
+  background-color: var(--white);
+  box-shadow: var(--shadow-animal-card);
+  line-height: normal;
+}
+
+.card__photo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 230px;
+  border-radius: 20px;
+  background-color: var(--card-bg, var(--blue));
+  font-size: 79px;
+}
+
+.card__photo--peach    { --card-bg: var(--peach); }
+.card__photo--lavender { --card-bg: var(--lavender); }
+.card__photo--blue     { --card-bg: var(--blue); }
+.card__photo--sage     { --card-bg: var(--sage); }
+.card__photo--yellow   { --card-bg: var(--yellow); }
+.card__photo--pink     { --card-bg: var(--pink); }
+
+.card__fav {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--white);
+  color: var(--coral);
+  cursor: pointer;
+}
+
+.card__badge {
+  position: absolute;
+  bottom: 15px;
+  left: 14px;
+  padding: var(--space-2) 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--white);
+  font-size: var(--fs-10);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.6px;
+}
+
+.card__main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-4) var(--space-4) 0;
+}
+
+.card__breed {
+  font-size: var(--fs-10);
+  font-weight: var(--fw-bold);
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.pet__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-1);
+}
+
+.pet__name {
+  font-size: var(--fs-30);
+  font-weight: var(--fw-bold);
+  letter-spacing: -1.2px;
+}
+
+.pet__age {
+  font-size: var(--fs-13);
+  color: var(--text-muted);
+}
+
+.card__loves {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card__loves-title {
+  font-size: var(--fs-10);
+  font-weight: var(--fw-bold);
+  letter-spacing: 1px;
+  color: var(--coral);
+}
+
+.card__chip-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.card__chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-3) 6px var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--cream);
+  font-size: var(--fs-12);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.chip-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--coral-soft);
+}
+
+.chip-icon::before {
+  width: 15px;
+  height: 15px;
+  background-color: var(--coral);
+  content: "";
+  -webkit-mask: var(--chip-icon) center / contain no-repeat;
+  mask: var(--chip-icon) center / contain no-repeat;
+}
+
+.chip-icon--bone      { --chip-icon: url("../../assets/icons/bone.svg"); }
+.chip-icon--fetch     { --chip-icon: url("../../assets/icons/volleyball.svg"); }
+.chip-icon--chicken   { --chip-icon: url("../../assets/icons/drumstick.svg"); }
+.chip-icon--fish      { --chip-icon: url("../../assets/icons/fish.svg"); }
+.chip-icon--moon      { --chip-icon: url("../../assets/icons/moon.svg"); }
+.chip-icon--sparkles  { --chip-icon: url("../../assets/icons/sparkles.svg"); }
+.chip-icon--cookie    { --chip-icon: url("../../assets/icons/cookie.svg"); }
+.chip-icon--sun       { --chip-icon: url("../../assets/icons/sun.svg"); }
+.chip-icon--leaf      { --chip-icon: url("../../assets/icons/leaf.svg"); }
+.chip-icon--milk      { --chip-icon: url("../../assets/icons/milk.svg"); }
+.chip-icon--sofa      { --chip-icon: url("../../assets/icons/sofa.svg"); }
+.chip-icon--carrot    { --chip-icon: url("../../assets/icons/carrot.svg"); }
+.chip-icon--wheat     { --chip-icon: url("../../assets/icons/wheat.svg"); }
+
+.card-icon {
+  display: block;
+  width: var(--icon-size, 16px);
+  height: var(--icon-size, 16px);
+  background-color: currentColor;
+  -webkit-mask: var(--card-icon) center / contain no-repeat;
+  mask: var(--card-icon) center / contain no-repeat;
+}
+
+.card-icon--heart {
+  --icon-size: 19px;
+  --card-icon: url("../../assets/icons/heart.svg");
+}
+
+.card-icon--arrow {
+  --icon-size: 16px;
+  --card-icon: url("../../assets/icons/arrow-right.svg");
+}
+
+.card__divider {
+  height: 1.5px;
+  background-color: var(--border);
+}
+
+.card__action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-2);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-bold);
+}
+
+.card__action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+@media (min-width: 768px) {
+  .cards__wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards__wrapper {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

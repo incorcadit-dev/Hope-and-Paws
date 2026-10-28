@@ -1,0 +1,160 @@
+header {
+  height: 91px;
+  padding: 0 var(--page-padding);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
+.logo__span {
+  font-family: var(--font-accent);
+  color: var(--coral);
+}
+
+.logo__img {
+  padding: 8px;
+  background-color: var(--coral);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.logo__img img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+
+.logo__text {
+  display: none;
+  font-family: var(--font-sans);
+}
+
+.profile-content {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.balance {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  padding: 6px 8px;
+  font-family: var(--font-sans);
+}
+
+.wag-coin {
+  width: 30px;
+  height: 30px;
+}
+
+.balance__wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+.wags {
+  color: var(--text-muted);
+}
+
+.balance__plus-button {
+  padding: 6px;
+  background-color: var(--coral);
+  border-radius: 20px;
+  border: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.balance__plus-button img {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 768px) {
+  .logo__text {
+    display: block;
+  }
+}
+
+@media (min-width: 1280px) {
+}
+
+.balance__add {
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--coral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: 44px;
+}
+
+.nav__link {
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.nav__link:hover,
+.nav__link--active {
+  color: var(--navy);
+}
+
+.acc__info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.avatar {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--blue);
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .logo__text {
+    display: block;
+  }
+
+  .nav {
+    display: flex;
+  }
+}
+
+@media (min-width: 768px) {
+  .avatar {
+    display: flex;
+  }
+}

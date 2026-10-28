@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catalog — Hope &amp; Paws</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/button.css" />
+    <link rel="stylesheet" href="css/components/pet-card.css" />
+    <link rel="stylesheet" href="css/components/treat-card.css" />
+    <link rel="stylesheet" href="css/pages/main.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <div class="logo__img">
+          <img src="./assets/icons/paw-print.svg" alt="" />
+        </div>
+        <h3 class="logo__text fs-18 fw-bold">Hope <span class="logo__span">&</span> Paws</h3>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav__link nav__link--active fs-15 fw-bold">Animals</a>
+        <a href="#" class="nav__link fs-15 fw-semibold">How it works</a>
+        <a href="#" class="nav__link fs-15 fw-semibold">Top spenders</a>
+      </nav>
+      <div class="acc__info">
+        <div class="profile-content">
+          <div class="balance">
+            <img src="./assets/icons/wag-coin.svg" alt="" class="wag-coin" />
+            <div class="balance__wrapper">
+              <div class="balance-number fs-16 fw-bold">1,240</div>
+              <div class="wags fs-13 fw-semibold">wags</div>
+            </div>
+            <button
+              type="button"
+              class="balance__plus-button"
+              aria-label="Добавить wags"
+            >
+              <img src="./assets/icons/plus.svg" alt="" />
+            </button>
+          </div>
+          <div class="avatar fs-15 fw-bold">
+            <div>HP</div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="hero">
+      <p class="eyebrow hero__eyebrow">Waiting to meet you</p>
+      <div class="hero__wrapper">
+        <div class="hero__title">
+          Find your <span class="orange-text">buddy</span>
+        </div>
+        <div class="hero__des">
+          Every friend here loves different things. Pick a profile, then treat
+          them with the Wags you’ve earned.
+        </div>
+      </div>
+      <div class="hero__btn-wrapper">
+        <button class="btn btn-active">
+          <span class="btn-icon btn-icon--paw" aria-hidden="true"></span>All
+          animals
+        </button>
+        <button class="btn">
+          <span class="btn-icon btn-icon--dog" aria-hidden="true"></span>Dogs
+        </button>
+        <button class="btn">
+          <span class="btn-icon btn-icon--cat" aria-hidden="true"></span>Cats
+        </button>
+        <button class="btn">
+          <span class="btn-icon btn-icon--rabbit" aria-hidden="true"></span
+          >Other
+        </button>
+      </div>
+    </section>
+    <section class="cards__wrapper">
+      <article class="card">
+        <div class="card__photo card__photo--peach">
+          <span role="img" aria-label="Rocky">🐕</span>
+          <button type="button" class="card__fav" aria-label="Add Rocky to favorites">
+            <span class="card-icon card-icon--heart" aria-hidden="true"></span>
+          </button>
+          <span class="card__badge">NEEDS A HERO</span>
+        </div>
+        <div class="card__main-content">
+          <div>
+            <div class="card__breed">TERRIER MIX</div>
+            <div class="pet__info">
+              <div class="pet__name">Rocky</div>
+              <div class="pet__age">3 years</div>
+            </div>
+          </div>
+          <div class="card__loves">
+            <div class="card__loves-title">LOVES</div>
+            <div class="card__chip-container">
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--bone" aria-hidden="true"></span>
+                Bones
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--fetch" aria-hidden="true"></span>
+                Fetch
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--chicken" aria-hidden="true"></span>
+                Chicken
+              </div>
+            </div>
+          </div>
+          <div class="card__divider"></div>
+          <a href="pet.html" class="card__action">
+            Meet Rocky &amp; shop treats
+            <span class="card__action-btn">
+              <span class="card-icon card-icon--arrow" aria-hidden="true"></span>
+            </span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__photo card__photo--lavender">
+          <span role="img" aria-label="Luna">🐈</span>
+          <button type="button" class="card__fav" aria-label="Add Luna to favorites">
+            <span class="card-icon card-icon--heart" aria-hidden="true"></span>
+          </button>
+          <span class="card__badge">NEEDS A HERO</span>
+        </div>
+        <div class="card__main-content">
+          <div>
+            <div class="card__breed">DOMESTIC SHORTHAIR</div>
+            <div class="pet__info">
+              <div class="pet__name">Luna</div>
+              <div class="pet__age">1 year</div>
+            </div>
+          </div>
+          <div class="card__loves">
+            <div class="card__loves-title">LOVES</div>
+            <div class="card__chip-container">
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--fish" aria-hidden="true"></span>
+                Tuna
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--moon" aria-hidden="true"></span>
+                Naps
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--sparkles" aria-hidden="true"></span>
+                Lasers
+              </div>
+            </div>
+          </div>
+          <div class="card__divider"></div>
+          <a href="pet.html" class="card__action">
+            Meet Luna &amp; shop treats
+            <span class="card__action-btn">
+              <span class="card-icon card-icon--arrow" aria-hidden="true"></span>
+            </span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__photo card__photo--blue">
+          <span role="img" aria-label="Milo">🐶</span>
+          <button type="button" class="card__fav" aria-label="Add Milo to favorites">
+            <span class="card-icon card-icon--heart" aria-hidden="true"></span>
+          </button>
+          <span class="card__badge">NEEDS A HERO</span>
+        </div>
+        <div class="card__main-content">
+          <div>
+            <div class="card__breed">BORDER COLLIE</div>
+            <div class="pet__info">
+              <div class="pet__name">Milo</div>
+              <div class="pet__age">8 months</div>
+            </div>
+          </div>
+          <div class="card__loves">
+            <div class="card__loves-title">LOVES</div>
+            <div class="card__chip-container">
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--fetch" aria-hidden="true"></span>
+                Fetch
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--cookie" aria-hidden="true"></span>
+                Biscuits
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--sun" aria-hidden="true"></span>
+                Walks
+              </div>
+            </div>
+          </div>
+          <div class="card__divider"></div>
+          <a href="pet.html" class="card__action">
+            Meet Milo &amp; shop treats
+            <span class="card__action-btn">
+              <span class="card-icon card-icon--arrow" aria-hidden="true"></span>
+            </span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__photo card__photo--sage">
+          <span role="img" aria-label="Daisy">🦮</span>
+          <button type="button" class="card__fav" aria-label="Add Daisy to favorites">
+            <span class="card-icon card-icon--heart" aria-hidden="true"></span>
+          </button>
+          <span class="card__badge">NEEDS A HERO</span>
+        </div>
+        <div class="card__main-content">
+          <div>
+            <div class="card__breed">RESCUE RETRIEVER</div>
+            <div class="pet__info">
+              <div class="pet__name">Daisy</div>
+              <div class="pet__age">4 years</div>
+            </div>
+          </div>
+          <div class="card__loves">
+            <div class="card__loves-title">LOVES</div>
+            <div class="card__chip-container">
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--chicken" aria-hidden="true"></span>
+                Chicken
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--leaf" aria-hidden="true"></span>
+                Park
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--bone" aria-hidden="true"></span>
+                Chews
+              </div>
+            </div>
+          </div>
+          <div class="card__divider"></div>
+          <a href="pet.html" class="card__action">
+            Meet Daisy &amp; shop treats
+            <span class="card__action-btn">
+              <span class="card-icon card-icon--arrow" aria-hidden="true"></span>
+            </span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__photo card__photo--yellow">
+          <span role="img" aria-label="Pepper">🐱</span>
+          <button type="button" class="card__fav" aria-label="Add Pepper to favorites">
+            <span class="card-icon card-icon--heart" aria-hidden="true"></span>
+          </button>
+          <span class="card__badge">NEEDS A HERO</span>
+        </div>
+        <div class="card__main-content">
+          <div>
+            <div class="card__breed">TUXEDO CAT</div>
+            <div class="pet__info">
+              <div class="pet__name">Pepper</div>
+              <div class="pet__age">3 years</div>
+            </div>
+          </div>
+          <div class="card__loves">
+            <div class="card__loves-title">LOVES</div>
+            <div class="card__chip-container">
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--milk" aria-hidden="true"></span>
+                Milk
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--sofa" aria-hidden="true"></span>
+                Cuddles
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--fish" aria-hidden="true"></span>
+                Salmon
+              </div>
+            </div>
+          </div>
+          <div class="card__divider"></div>
+          <a href="pet.html" class="card__action">
+            Meet Pepper &amp; shop treats
+            <span class="card__action-btn">
+              <span class="card-icon card-icon--arrow" aria-hidden="true"></span>
+            </span>
+          </a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__photo card__photo--pink">
+          <span role="img" aria-label="Bean">🐇</span>
+          <button type="button" class="card__fav" aria-label="Add Bean to favorites">
+            <span class="card-icon card-icon--heart" aria-hidden="true"></span>
+          </button>
+          <span class="card__badge">NEEDS A HERO</span>
+        </div>
+        <div class="card__main-content">
+          <div>
+            <div class="card__breed">RESCUE RABBIT</div>
+            <div class="pet__info">
+              <div class="pet__name">Bean</div>
+              <div class="pet__age">1 year</div>
+            </div>
+          </div>
+          <div class="card__loves">
+            <div class="card__loves-title">LOVES</div>
+            <div class="card__chip-container">
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--carrot" aria-hidden="true"></span>
+                Carrots
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--wheat" aria-hidden="true"></span>
+                Hay
+              </div>
+              <div class="card__chip">
+                <span class="chip-icon chip-icon--leaf" aria-hidden="true"></span>
+                Greens
+              </div>
+            </div>
+          </div>
+          <div class="card__divider"></div>
+          <a href="pet.html" class="card__action">
+            Meet Bean &amp; shop treats
+            <span class="card__action-btn">
+              <span class="card-icon card-icon--arrow" aria-hidden="true"></span>
+            </span>
+          </a>
+        </div>
+      </article>
+    </section>
+    <script src="js/main.js"></script>
+  </body>
+</html>
