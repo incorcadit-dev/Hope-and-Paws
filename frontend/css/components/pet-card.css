@@ -2,7 +2,8 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-5);
-  padding: 0 var(--page-padding) 72px;
+  padding-bottom: 72px;
+  justify-content: center;
 }
 
 .card {
@@ -13,6 +14,9 @@
   background-color: var(--white);
   box-shadow: var(--shadow-animal-card);
   line-height: normal;
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
 }
 
 .card__photo {
@@ -26,12 +30,24 @@
   font-size: 79px;
 }
 
-.card__photo--peach    { --card-bg: var(--peach); }
-.card__photo--lavender { --card-bg: var(--lavender); }
-.card__photo--blue     { --card-bg: var(--blue); }
-.card__photo--sage     { --card-bg: var(--sage); }
-.card__photo--yellow   { --card-bg: var(--yellow); }
-.card__photo--pink     { --card-bg: var(--pink); }
+.card__photo--peach {
+  --card-bg: var(--peach);
+}
+.card__photo--lavender {
+  --card-bg: var(--lavender);
+}
+.card__photo--blue {
+  --card-bg: var(--blue);
+}
+.card__photo--sage {
+  --card-bg: var(--sage);
+}
+.card__photo--yellow {
+  --card-bg: var(--yellow);
+}
+.card__photo--pink {
+  --card-bg: var(--pink);
+}
 
 .card__fav {
   position: absolute;
@@ -144,19 +160,45 @@
   mask: var(--chip-icon) center / contain no-repeat;
 }
 
-.chip-icon--bone      { --chip-icon: url("../../assets/icons/bone.svg"); }
-.chip-icon--fetch     { --chip-icon: url("../../assets/icons/volleyball.svg"); }
-.chip-icon--chicken   { --chip-icon: url("../../assets/icons/drumstick.svg"); }
-.chip-icon--fish      { --chip-icon: url("../../assets/icons/fish.svg"); }
-.chip-icon--moon      { --chip-icon: url("../../assets/icons/moon.svg"); }
-.chip-icon--sparkles  { --chip-icon: url("../../assets/icons/sparkles.svg"); }
-.chip-icon--cookie    { --chip-icon: url("../../assets/icons/cookie.svg"); }
-.chip-icon--sun       { --chip-icon: url("../../assets/icons/sun.svg"); }
-.chip-icon--leaf      { --chip-icon: url("../../assets/icons/leaf.svg"); }
-.chip-icon--milk      { --chip-icon: url("../../assets/icons/milk.svg"); }
-.chip-icon--sofa      { --chip-icon: url("../../assets/icons/sofa.svg"); }
-.chip-icon--carrot    { --chip-icon: url("../../assets/icons/carrot.svg"); }
-.chip-icon--wheat     { --chip-icon: url("../../assets/icons/wheat.svg"); }
+.chip-icon--bone {
+  --chip-icon: url("../../assets/icons/bone.svg");
+}
+.chip-icon--fetch {
+  --chip-icon: url("../../assets/icons/volleyball.svg");
+}
+.chip-icon--chicken {
+  --chip-icon: url("../../assets/icons/drumstick.svg");
+}
+.chip-icon--fish {
+  --chip-icon: url("../../assets/icons/fish.svg");
+}
+.chip-icon--moon {
+  --chip-icon: url("../../assets/icons/moon.svg");
+}
+.chip-icon--sparkles {
+  --chip-icon: url("../../assets/icons/sparkles.svg");
+}
+.chip-icon--cookie {
+  --chip-icon: url("../../assets/icons/cookie.svg");
+}
+.chip-icon--sun {
+  --chip-icon: url("../../assets/icons/sun.svg");
+}
+.chip-icon--leaf {
+  --chip-icon: url("../../assets/icons/leaf.svg");
+}
+.chip-icon--milk {
+  --chip-icon: url("../../assets/icons/milk.svg");
+}
+.chip-icon--sofa {
+  --chip-icon: url("../../assets/icons/sofa.svg");
+}
+.chip-icon--carrot {
+  --chip-icon: url("../../assets/icons/carrot.svg");
+}
+.chip-icon--wheat {
+  --chip-icon: url("../../assets/icons/wheat.svg");
+}
 
 .card-icon {
   display: block;

@@ -1,1 +1,47 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0 28px;
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-bold);
+  line-height: normal;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
 
+.button--primary {
+  height: 58px;
+  border: 0;
+  background-color: var(--coral);
+  box-shadow: var(--shadow-btn-md);
+  color: var(--white);
+  font-size: var(--fs-16);
+}
+
+.button--primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--coral-dark);
+}
+
+.button--outline {
+  height: 54px;
+  border: 1.5px solid var(--border);
+  background-color: var(--white);
+  color: var(--navy);
+  font-size: var(--fs-15);
+}
+
+.button--outline:hover {
+  border-color: var(--border-strong);
+}
+
+.button__icon {
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: url("../../assets/icons/arrow-right.svg") center / contain no-repeat;
+  mask: url("../../assets/icons/arrow-right.svg") center / contain no-repeat;
+}
