@@ -17,7 +17,10 @@
   --icon-muted: #7a7c83;
   --border: #ece9e3;
   --border-strong: #deddd7;
-  --coral-dark: #c54d42;
+  --coral-strong: #e0503f;
+  --coral-ink: #c0443a;
+  --coral-deep: #a8372e;
+  --coral-dark: #96342b;
   --coral-soft: #fee6e1;
   --peach-soft: #fff8f4;
   --surface-muted: #faf9f6;
@@ -41,8 +44,6 @@
   --h3-size: 18px;
   --body-size: 16px;    --body-line: 1.75;
 
-  --fs-9: 9px;
-  --fs-10: 10px;
   --fs-11: 11px;
   --fs-12: 12px;
   --fs-13: 13px;
@@ -98,7 +99,7 @@
   --radius-fact: 15px;
 
   --shadow-card: 0 7px 0 #17233f0c, 0 14px 36px #17233f0b;
-  --shadow-btn-primary: 0 6px 0 #c54d42;
+  --shadow-btn-primary: 0 6px 0 var(--coral-dark);
   --shadow-btn-sm: 0 3px 0 var(--coral-dark);
   --shadow-btn-md: 0 5px 0 var(--coral-dark);
   --shadow-animal-card: 0 12px 32px #17233f12;

@@ -22,14 +22,6 @@
   <body class="login-page">
     <main class="login">
       <aside class="login-hero">
-        <span
-          class="login-hero__blob login-hero__blob--yellow"
-          aria-hidden="true"
-        ></span>
-        <span
-          class="login-hero__blob login-hero__blob--peach"
-          aria-hidden="true"
-        ></span>
 
         <a href="index.html" class="logo">
           <span class="logo__img">
@@ -41,14 +33,14 @@
         </a>
 
         <div class="login-hero__headline">
-          <p class="login-hero__eyebrow fs-11 fw-bold text-coral">
+          <p class="login-hero__eyebrow fs-11 fw-bold text-coral-deep">
             SMALL HELP. BIG TAIL WAGS.
           </p>
           <h1 class="login-hero__title">
             Welcome back,
             <span class="accent">hero.</span>
           </h1>
-          <p class="login-hero__text fs-16 text-muted">
+          <p class="login-hero__text fs-16 text-soft">
             Your friends have missed you. Sign in to keep sponsoring and spend
             your Wags on treats.
           </p>
@@ -62,10 +54,16 @@
           </div>
         </div>
 
-        <div class="login-hero__gift">
-          <img src="./assets/icons/wag-coin.svg" alt="" />
-          <span class="fs-14 fw-bold">+50 Wags welcome gift</span>
-        </div>
+        <a href="#" class="login-hero__gift">
+          <span class="login-hero__gift-coin">
+            <img src="./assets/icons/wag-coin.svg" alt="" />
+          </span>
+          <span class="login-hero__gift-copy">
+            <span class="fs-12 text-soft">New to Hope &amp; Paws?</span>
+            <span class="fs-14 fw-bold">Sign up, get 50 Wags</span>
+          </span>
+          <span class="login-hero__gift-arrow" aria-hidden="true"></span>
+        </a>
       </aside>
 
       <section class="login-form-column">
@@ -136,7 +134,11 @@
             <a href="#" class="login-form__link">Forgot password?</a>
           </div>
 
-          <button type="submit" class="button button--primary">
+          <button
+            type="submit"
+            class="button button--primary"
+            data-loading-text="Signing in…"
+          >
             Sign in
             <span class="button__icon" aria-hidden="true"></span>
           </button>

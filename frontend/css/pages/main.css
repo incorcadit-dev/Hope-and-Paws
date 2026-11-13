@@ -81,7 +81,7 @@
 }
 
 .btn--active {
-  background-color: var(--coral);
+  background-color: var(--coral-ink);
   border: none;
   box-shadow: var(--shadow-btn-primary);
 }
@@ -237,7 +237,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: 14px;
-  border-radius: var(--space-5);
+  border-radius: calc(var(--radius-section) - var(--space-2));
   line-height: normal;
 }
 
@@ -252,6 +252,7 @@
 }
 
 .leaderboard__rank {
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-14);
   font-weight: var(--fw-bold);
   color: var(--text-muted);
@@ -326,19 +327,12 @@
   font-weight: var(--fw-bold);
   letter-spacing: var(--ls-snug);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .leaderboard__amount img {
   width: 18px;
   height: 18px;
-}
-
-.leaderboard__unit {
-  font-size: var(--fs-10);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  white-space: nowrap;
 }
 
 .your-rank {

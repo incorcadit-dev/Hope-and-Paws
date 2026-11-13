@@ -45,7 +45,7 @@
           <div class="balance">
             <img src="./assets/icons/wag-coin.svg" alt="" class="wag-coin" />
             <div class="balance__wrapper">
-              <div class="balance-number fs-16 fw-bold">1,240</div>
+              <div class="balance-number fs-16 fw-bold tnum">1,240</div>
               <div class="wags fs-13 fw-semibold">wags</div>
             </div>
             <button
@@ -69,11 +69,11 @@
         </p>
         <div class="hero__wrapper">
           <div class="hero__title fs-35 fs-md-46 fs-lg-56 fw-bold">
-            Find your <span class="accent hero__title-accent">buddy</span>
+            Treat a <span class="accent hero__title-accent">shelter pet</span>
           </div>
           <div class="hero__description fs-16 fw-regular text-muted">
-            Every friend here loves different things. Pick a profile, then treat
-            them with the Wags you’ve earned.
+            Six friends are waiting. Pick a profile, then spend your Wags on the
+            treats they love.
           </div>
         </div>
         <div class="hero__filters">
@@ -97,11 +97,47 @@
     <section>
       <div class="cards__wrapper" id="animals">
         <article class="card">
-          <div class="card__photo card__photo--peach">
-            <span role="img" aria-label="Rocky">🐕</span>
+          <div
+            class="card__photo card__photo--peach card__photo--gallery"
+            data-gallery
+          >
+            <div class="card__gallery" tabindex="0" aria-label="Photos of Rocky">
+              <img
+                src="./assets/images/pets/rocky-3.jpg"
+                alt="Close-up of Rocky's face"
+                width="900"
+                loading="eager"
+              />
+              <img
+                src="./assets/images/pets/rocky-1.jpg"
+                alt="Rocky, a white and tan terrier mix in a red bow tie, looking at the camera"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/rocky-2.jpg"
+                alt="Rocky in profile with his tongue out"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/rocky-4.jpg"
+                alt="Rocky standing on a black backdrop"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/rocky-5.jpg"
+                alt="Rocky in profile against a light backdrop"
+                width="900"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__dots" aria-hidden="true"></div>
             <button
               type="button"
               class="card__fav"
+              aria-pressed="false"
               aria-label="Add Rocky to favorites"
             >
               <span
@@ -109,7 +145,6 @@
                 aria-hidden="true"
               ></span>
             </button>
-            <span class="card__badge">NEEDS A HERO</span>
           </div>
           <div class="card__main-content">
             <div>
@@ -120,7 +155,6 @@
               </div>
             </div>
             <div class="card__loves">
-              <div class="card__loves-title">LOVES</div>
               <div class="card__chip-container">
                 <div class="card__chip">
                   <span
@@ -158,11 +192,47 @@
           </div>
         </article>
         <article class="card">
-          <div class="card__photo card__photo--lavender">
-            <span role="img" aria-label="Luna">🐈</span>
+          <div
+            class="card__photo card__photo--lavender card__photo--gallery"
+            data-gallery
+          >
+            <div class="card__gallery" tabindex="0" aria-label="Photos of Luna">
+              <img
+                src="./assets/images/pets/luna-1.jpg"
+                alt="Luna, an orange tabby cat with a black collar, sitting in a doorway"
+                width="900"
+                loading="eager"
+              />
+              <img
+                src="./assets/images/pets/luna-2.jpg"
+                alt="Luna sitting on a small round table"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/luna-3.jpg"
+                alt="Luna resting under a chair, looking at the camera"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/luna-4.jpg"
+                alt="Luna lying on a table, looking straight ahead"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/luna-5.jpg"
+                alt="Luna sitting against a white wall"
+                width="900"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__dots" aria-hidden="true"></div>
             <button
               type="button"
               class="card__fav"
+              aria-pressed="false"
               aria-label="Add Luna to favorites"
             >
               <span
@@ -170,7 +240,6 @@
                 aria-hidden="true"
               ></span>
             </button>
-            <span class="card__badge">NEEDS A HERO</span>
           </div>
           <div class="card__main-content">
             <div>
@@ -181,7 +250,6 @@
               </div>
             </div>
             <div class="card__loves">
-              <div class="card__loves-title">LOVES</div>
               <div class="card__chip-container">
                 <div class="card__chip">
                   <span
@@ -219,11 +287,47 @@
           </div>
         </article>
         <article class="card">
-          <div class="card__photo card__photo--blue">
-            <span role="img" aria-label="Milo">🐶</span>
+          <div
+            class="card__photo card__photo--blue card__photo--gallery"
+            data-gallery
+          >
+            <div class="card__gallery" tabindex="0" aria-label="Photos of Milo">
+              <img
+                src="./assets/images/pets/milo-2.jpg"
+                alt="Milo peeking out of a metal tub on the grass"
+                width="900"
+                loading="eager"
+              />
+              <img
+                src="./assets/images/pets/milo-3.jpg"
+                alt="Milo sitting in a tub in the garden"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/milo-4.jpg"
+                alt="Milo resting his paws on the edge of a tub"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/milo-5.jpg"
+                alt="Milo in a tub on the lawn"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/milo-1.jpg"
+                alt="Milo, a brown and white border collie puppy, with his tongue out"
+                width="900"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__dots" aria-hidden="true"></div>
             <button
               type="button"
               class="card__fav"
+              aria-pressed="false"
               aria-label="Add Milo to favorites"
             >
               <span
@@ -231,7 +335,6 @@
                 aria-hidden="true"
               ></span>
             </button>
-            <span class="card__badge">NEEDS A HERO</span>
           </div>
           <div class="card__main-content">
             <div>
@@ -242,7 +345,6 @@
               </div>
             </div>
             <div class="card__loves">
-              <div class="card__loves-title">LOVES</div>
               <div class="card__chip-container">
                 <div class="card__chip">
                   <span
@@ -280,11 +382,47 @@
           </div>
         </article>
         <article class="card">
-          <div class="card__photo card__photo--sage">
-            <span role="img" aria-label="Daisy">🦮</span>
+          <div
+            class="card__photo card__photo--sage card__photo--gallery"
+            data-gallery
+          >
+            <div class="card__gallery" tabindex="0" aria-label="Photos of Daisy">
+              <img
+                src="./assets/images/pets/daisy-1.jpg"
+                alt="Daisy, a cream retriever mix with a chain collar, looking at the camera"
+                width="900"
+                loading="eager"
+              />
+              <img
+                src="./assets/images/pets/daisy-2.jpg"
+                alt="Daisy tilting her head"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/daisy-3.jpg"
+                alt="Daisy lying down with her tongue out"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/daisy-4.jpg"
+                alt="Daisy resting on a black blanket"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/daisy-5.jpg"
+                alt="Daisy with her eyes closed, relaxing"
+                width="900"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__dots" aria-hidden="true"></div>
             <button
               type="button"
               class="card__fav"
+              aria-pressed="false"
               aria-label="Add Daisy to favorites"
             >
               <span
@@ -292,7 +430,6 @@
                 aria-hidden="true"
               ></span>
             </button>
-            <span class="card__badge">NEEDS A HERO</span>
           </div>
           <div class="card__main-content">
             <div>
@@ -303,7 +440,6 @@
               </div>
             </div>
             <div class="card__loves">
-              <div class="card__loves-title">LOVES</div>
               <div class="card__chip-container">
                 <div class="card__chip">
                   <span
@@ -341,11 +477,47 @@
           </div>
         </article>
         <article class="card">
-          <div class="card__photo card__photo--yellow">
-            <span role="img" aria-label="Pepper">🐱</span>
+          <div
+            class="card__photo card__photo--yellow card__photo--gallery"
+            data-gallery
+          >
+            <div class="card__gallery" tabindex="0" aria-label="Photos of Pepper">
+              <img
+                src="./assets/images/pets/pepper-1.jpg"
+                alt="Pepper, a black and white tuxedo cat, sitting by a window"
+                width="900"
+                loading="eager"
+              />
+              <img
+                src="./assets/images/pets/pepper-2.jpg"
+                alt="Pepper lying on a patterned rug"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/pepper-3.jpg"
+                alt="Pepper crouching on a rug, looking up"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/pepper-4.jpg"
+                alt="Close-up of Pepper's face"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/pepper-5.jpg"
+                alt="Pepper walking across a rug"
+                width="900"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__dots" aria-hidden="true"></div>
             <button
               type="button"
               class="card__fav"
+              aria-pressed="false"
               aria-label="Add Pepper to favorites"
             >
               <span
@@ -353,7 +525,6 @@
                 aria-hidden="true"
               ></span>
             </button>
-            <span class="card__badge">NEEDS A HERO</span>
           </div>
           <div class="card__main-content">
             <div>
@@ -364,7 +535,6 @@
               </div>
             </div>
             <div class="card__loves">
-              <div class="card__loves-title">LOVES</div>
               <div class="card__chip-container">
                 <div class="card__chip">
                   <span
@@ -402,11 +572,47 @@
           </div>
         </article>
         <article class="card">
-          <div class="card__photo card__photo--pink">
-            <span role="img" aria-label="Bean">🐇</span>
+          <div
+            class="card__photo card__photo--pink card__photo--gallery"
+            data-gallery
+          >
+            <div class="card__gallery" tabindex="0" aria-label="Photos of Bean">
+              <img
+                src="./assets/images/pets/bean-5.jpg"
+                alt="Bean sitting on a red backdrop, full body"
+                width="900"
+                loading="eager"
+              />
+              <img
+                src="./assets/images/pets/bean-4.jpg"
+                alt="Bean on a red backdrop, side view"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/bean-1.jpg"
+                alt="Bean, a ginger rabbit, sitting on a red backdrop facing the camera"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/bean-2.jpg"
+                alt="Close-up of Bean with ears up"
+                width="900"
+                loading="lazy"
+              />
+              <img
+                src="./assets/images/pets/bean-3.jpg"
+                alt="Bean sitting in profile on a red backdrop"
+                width="900"
+                loading="lazy"
+              />
+            </div>
+            <div class="card__dots" aria-hidden="true"></div>
             <button
               type="button"
               class="card__fav"
+              aria-pressed="false"
               aria-label="Add Bean to favorites"
             >
               <span
@@ -414,7 +620,6 @@
                 aria-hidden="true"
               ></span>
             </button>
-            <span class="card__badge">NEEDS A HERO</span>
           </div>
           <div class="card__main-content">
             <div>
@@ -425,7 +630,6 @@
               </div>
             </div>
             <div class="card__loves">
-              <div class="card__loves-title">LOVES</div>
               <div class="card__chip-container">
                 <div class="card__chip">
                   <span
@@ -467,27 +671,24 @@
     <section id="how-it-works">
       <div class="instruction-section__card">
         <div class="instruction-section__content">
-          <div class="instruction-section__eyebrow fs-11 fw-bold text-coral">
+          <div class="instruction-section__eyebrow fs-11 fw-bold text-coral-deep">
             LOVE MADE SIMPLE
           </div>
           <h2 class="fs-28 fs-md-40 fs-lg-48 fw-bold text-navy">
-            Three tiny steps.
+            Sponsor a pet in three steps
           </h2>
-          <h2 class="fs-28 fs-md-40 fs-lg-48 fw-bold text-navy">
-            One huge <span class="accent">difference</span>.
-          </h2>
-          <h3 class="fs-16 fw-regular text-muted">
+          <h3 class="fs-16 fw-regular text-soft">
             Your monthly gift goes directly toward food, shelter, healthcare,
             and the little comforts every animal deserves.
           </h3>
           <div class="instruction-stats">
             <div class="stats-wrapper">
-              <h3 class="fs-30 fw-bold">312</h3>
-              <h4 class="fs-13 fw-regular text-muted">pets sponsored</h4>
+              <h3 class="fs-30 fw-bold tnum">312</h3>
+              <h4 class="fs-13 fw-regular text-soft">pets sponsored</h4>
             </div>
             <div class="stats-wrapper">
-              <h3 class="fs-30 fw-bold">94%</h3>
-              <h4 class="fs-13 fw-regular text-muted">goes straight to care</h4>
+              <h3 class="fs-30 fw-bold tnum">94%</h3>
+              <h4 class="fs-13 fw-regular text-soft">goes straight to care</h4>
             </div>
           </div>
         </div>
@@ -498,12 +699,12 @@
               <div class="instruction__card-icon">
                 <img src="./assets/icons/paw-print.svg" alt="" />
               </div>
-              <h4 class="instruction__card-number fs-13 fw-bold text-muted">
+              <h4 class="instruction__card-number fs-13 fw-bold tnum text-soft">
                 01
               </h4>
             </div>
             <h3 class="fs-20 fw-bold">Pick a friend</h3>
-            <h4 class="fs-14 fw-regular text-muted">
+            <h4 class="fs-14 fw-regular text-soft">
               Read their story and choose the animal who steals your heart.
             </h4>
           </div>
@@ -512,12 +713,12 @@
               <div class="instruction__card-icon icon-coral">
                 <img src="./assets/icons/gift.svg" alt="" />
               </div>
-              <h4 class="instruction__card-number fs-13 fw-bold text-muted">
+              <h4 class="instruction__card-number fs-13 fw-bold tnum text-soft">
                 02
               </h4>
             </div>
             <h3 class="fs-20 fw-bold">Choose your gift</h3>
-            <h4 class="fs-14 fw-regular text-muted">
+            <h4 class="fs-14 fw-regular text-soft">
               Give monthly or make a one-time contribution—every bit matters.
             </h4>
           </div>
@@ -526,12 +727,12 @@
               <div class="instruction__card-icon icon-sage">
                 <img src="./assets/icons/leaf.svg" alt="" />
               </div>
-              <h4 class="instruction__card-number fs-13 fw-bold text-muted">
+              <h4 class="instruction__card-number fs-13 fw-bold tnum text-soft">
                 03
               </h4>
             </div>
             <h3 class="fs-20 fw-bold">Watch them bloom</h3>
-            <h4 class="fs-14 fw-regular text-muted">
+            <h4 class="fs-14 fw-regular text-soft">
               Get personal updates, photos, and milestones from your new buddy.
             </h4>
           </div>
@@ -546,8 +747,7 @@
             <p class="fs-11 fw-bold text-coral">WAGS LEADERBOARD</p>
           </div>
           <h2 class="top-spenders__heading text-navy">
-            Top spenders <br class="top-spenders__break" />of the
-            <span class="accent">month</span>
+            Top spenders <br class="top-spenders__break" />of the month
           </h2>
         </div>
         <p class="top-spenders__description fs-16 fw-regular text-muted">
@@ -571,12 +771,9 @@
           </div>
           <div class="leaderboard__spent">
             <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="" />
+              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
               2,480
             </div>
-            <span class="leaderboard__unit"
-              >WAGS<span class="leaderboard__note"> SPENT</span></span
-            >
           </div>
         </li>
         <li class="leaderboard__row">
@@ -594,12 +791,9 @@
           </div>
           <div class="leaderboard__spent">
             <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="" />
+              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
               1,960
             </div>
-            <span class="leaderboard__unit"
-              >WAGS<span class="leaderboard__note"> SPENT</span></span
-            >
           </div>
         </li>
         <li class="leaderboard__row">
@@ -617,12 +811,9 @@
           </div>
           <div class="leaderboard__spent">
             <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="" />
+              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
               1,540
             </div>
-            <span class="leaderboard__unit"
-              >WAGS<span class="leaderboard__note"> SPENT</span></span
-            >
           </div>
         </li>
         <li class="leaderboard__row">
@@ -640,12 +831,9 @@
           </div>
           <div class="leaderboard__spent">
             <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="" />
+              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
               1,210
             </div>
-            <span class="leaderboard__unit"
-              >WAGS<span class="leaderboard__note"> SPENT</span></span
-            >
           </div>
         </li>
         <li class="leaderboard__row">
@@ -663,12 +851,9 @@
           </div>
           <div class="leaderboard__spent">
             <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="" />
+              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
               980
             </div>
-            <span class="leaderboard__unit"
-              >WAGS<span class="leaderboard__note"> SPENT</span></span
-            >
           </div>
         </li>
       </ol>
@@ -679,7 +864,7 @@
             You’ve spent 640 Wags this month — 340 more to reach the top 10.
           </p>
         </div>
-        <a href="pet.html" class="your-rank__link fs-14 fw-bold text-coral">
+        <a href="pet.html" class="your-rank__link fs-14 fw-bold text-coral-deep">
           Visit treat shop
           <span class="your-rank__arrow" aria-hidden="true"></span>
         </a>

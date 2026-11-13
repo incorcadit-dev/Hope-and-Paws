@@ -9,13 +9,34 @@
   font-weight: var(--fw-bold);
   line-height: normal;
   cursor: pointer;
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition: transform 0.1s, box-shadow 0.1s, opacity 0.2s;
+}
+
+.button[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.button[aria-busy="true"] .button__icon {
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .button--primary {
   height: 58px;
   border: 0;
-  background-color: var(--coral);
+  background-color: var(--coral-ink);
   box-shadow: var(--shadow-btn-md);
   color: var(--white);
   font-size: var(--fs-16);
