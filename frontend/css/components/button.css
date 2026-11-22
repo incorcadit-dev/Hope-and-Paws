@@ -66,3 +66,10 @@
   -webkit-mask: url("../../assets/icons/arrow-right.svg") center / contain no-repeat;
   mask: url("../../assets/icons/arrow-right.svg") center / contain no-repeat;
 }
+
+.button__icon--heart {
+  width: 18px;
+  height: 18px;
+  -webkit-mask-image: url("../../assets/icons/heart.svg");
+  mask-image: url("../../assets/icons/heart.svg");
+}

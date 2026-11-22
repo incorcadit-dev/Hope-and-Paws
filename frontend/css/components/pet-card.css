@@ -312,3 +312,22 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.card-icon--arrow-left {
+  --icon-size: 16px;
+  --card-icon: url("../../assets/icons/arrow-left.svg");
+}
+
+.card-icon--check {
+  --icon-size: 14px;
+  --card-icon: url("../../assets/icons/check.svg");
+}
+
+.card-icon--lock {
+  --icon-size: 14px;
+  --card-icon: url("../../assets/icons/lock.svg");
+}
+
+.card[hidden] {
+  display: none;
+}

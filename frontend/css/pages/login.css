@@ -240,6 +240,13 @@
 .field__icon--mail { --field-icon: url("../../assets/icons/mail.svg"); }
 .field__icon--lock { --field-icon: url("../../assets/icons/lock.svg"); }
 .field__icon--eye  { --field-icon: url("../../assets/icons/eye.svg"); }
+.field__icon--paw  { --field-icon: url("../../assets/icons/paw.svg"); }
+
+.login-form__error {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-semibold);
+  color: var(--coral-ink);
+}
 
 .field__toggle {
   display: grid;

@@ -158,3 +158,36 @@ header {
     display: flex;
   }
 }
+
+.header__start {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px var(--space-4);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: var(--white);
+  line-height: normal;
+  white-space: nowrap;
+  transition: border-color 0.2s;
+}
+
+.back-link:hover {
+  border-color: var(--border-strong);
+}
+
+@media (min-width: 768px) {
+  .header__start {
+    gap: 28px;
+  }
+}
+
+.avatar {
+  cursor: pointer;
+}

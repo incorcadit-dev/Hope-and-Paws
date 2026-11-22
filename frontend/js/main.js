@@ -69,3 +69,23 @@ document.querySelectorAll("[data-gallery]").forEach((gallery) => {
   });
   update();
 });
+
+document.querySelectorAll(".filters").forEach((group) => {
+  const buttons = [...group.querySelectorAll("[data-filter]")];
+  const treats = document.querySelectorAll(".treat");
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((item) => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+      treats.forEach((treat) => {
+        const visible =
+          filter === "all" ||
+          (filter === "fave" ? treat.hasAttribute("data-fave") : treat.dataset.category === filter);
+        treat.hidden = !visible;
+      });
+    });
+  });
+});
