@@ -1,5 +1,7 @@
 # Hope & Paws
 
+**Русский** · [한국어](README.ko.md)
+
 Сайт, где можно опекать животных из приюта и тратить заработанные Wags на угощения для них.
 
 Макет: https://www.figma.com/design/M2WELRdSU8I0XxKYoJtsNI/Hope---Paws-Website
@@ -9,7 +11,7 @@
   - `index.html` — каталог, `pet.html?pet=luna` — страница питомца
   - `login.html` — вход, `register.html` — регистрация
   - `js/main.js` — общий код (шапка, галерея, избранное)
-  - `js/catalog.js`, `js/pet.js`, `js/login.js` — код страниц
+  - `js/catalog.js`, `js/pet.js`, `js/login.js` — код страниц (`login.js` — для входа и регистрации)
 - `backend/` — сервер на FastAPI + SQLAlchemy
   - `run.py` — API
   - `models.py` — таблицы
@@ -39,6 +41,7 @@ uvicorn run:app --reload
 
 ## API
 - `POST /api/register`, `POST /api/login`, `POST /api/logout`, `GET /api/me`
+- `POST /api/me/wags` — начислить себе 100 Wags
 - `GET /api/pets`, `GET /api/pets/{slug}`
 - `POST /api/pets/{slug}/favorite`, `POST /api/pets/{slug}/sponsor`
 - `POST /api/pets/{slug}/treats/{id}/buy`
