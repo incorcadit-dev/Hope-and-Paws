@@ -1,24 +1,24 @@
 # Hope & Paws
 
-**Русский** · [한국어](README.ko.md)
+**English** · [한국어](README.ko.md)
 
-Сайт, где можно опекать животных из приюта и тратить заработанные Wags на угощения для них.
+A website where you can sponsor shelter animals and spend the Wags you earn on treats for them.
 
-Макет: https://www.figma.com/design/M2WELRdSU8I0XxKYoJtsNI/Hope---Paws-Website
+Design: https://www.figma.com/design/M2WELRdSU8I0XxKYoJtsNI/Hope---Paws-Website
 
-## Структура
-- `frontend/` — вёрстка (HTML/CSS/JS)
-  - `index.html` — каталог, `pet.html?pet=luna` — страница питомца
-  - `login.html` — вход, `register.html` — регистрация
-  - `js/main.js` — общий код (шапка, галерея, избранное)
-  - `js/catalog.js`, `js/pet.js`, `js/login.js` — код страниц (`login.js` — для входа и регистрации)
-- `backend/` — сервер на FastAPI + SQLAlchemy
+## Structure
+- `frontend/` — markup (HTML/CSS/JS)
+  - `index.html` — catalog, `pet.html?pet=luna` — pet page
+  - `login.html` — login, `register.html` — sign up
+  - `js/main.js` — shared code (header, gallery, favorites)
+  - `js/catalog.js`, `js/pet.js`, `js/login.js` — page scripts (`login.js` handles both login and sign up)
+- `backend/` — FastAPI + SQLAlchemy server
   - `run.py` — API
-  - `models.py` — таблицы
-  - `seed.py` — тестовые питомцы, угощения и пользователи для топа
-  - `auth.py` — хеширование паролей
+  - `models.py` — tables
+  - `seed.py` — test pets, treats and leaderboard users
+  - `auth.py` — password hashing
 
-## Запуск
+## Running
 
 ```bash
 cd backend
@@ -29,19 +29,19 @@ cp .env.example .env
 uvicorn run:app --reload
 ```
 
-Сайт открывается на http://127.0.0.1:8000. Через Live Server тоже работает
-(http://127.0.0.1:5500/frontend/index.html), но сервер на 8000 должен быть запущен.
+The site opens at http://127.0.0.1:8000. Live Server works too
+(http://127.0.0.1:5500/frontend/index.html), but the server on port 8000 must be running.
 
-При первом запуске база заполняется сама. Сбросить её к начальным данным: `python seed.py`
+The database is seeded automatically on first run. To reset it to the initial data: `python seed.py`
 
-Тестовый аккаунт: `demo@hopeandpaws.org` / `paws1234`
+Test account: `demo@hopeandpaws.org` / `paws1234`
 
-По умолчанию база — SQLite (файл `backend/hope_and_paws.db`). Для PostgreSQL добавь `DATABASE_URL` в `.env`,
-например `postgresql+psycopg://user:password@localhost:5432/hope_and_paws`, и поставь `pip install "psycopg[binary]"`.
+The default database is SQLite (file `backend/hope_and_paws.db`). To use PostgreSQL, add `DATABASE_URL` to `.env`,
+e.g. `postgresql+psycopg://user:password@localhost:5432/hope_and_paws`, and run `pip install "psycopg[binary]"`.
 
 ## API
 - `POST /api/register`, `POST /api/login`, `POST /api/logout`, `GET /api/me`
-- `POST /api/me/wags` — начислить себе 100 Wags
+- `POST /api/me/wags` — add 100 Wags to your account
 - `GET /api/pets`, `GET /api/pets/{slug}`
 - `POST /api/pets/{slug}/favorite`, `POST /api/pets/{slug}/sponsor`
 - `POST /api/pets/{slug}/treats/{id}/buy`
