@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create account — Hope &amp; Paws</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components/header.css" />
+    <link rel="stylesheet" href="css/components/footer.css" />
+    <link rel="stylesheet" href="css/components/button.css" />
+    <link rel="stylesheet" href="css/components/pet-card.css" />
+    <link rel="stylesheet" href="css/components/treat-card.css" />
+    <link rel="stylesheet" href="css/pages/login.css" />
+  </head>
+  <body class="login-page">
+    <main class="login">
+      <aside class="login-hero">
+
+        <a href="index.html" class="logo">
+          <span class="logo__img">
+            <img src="./assets/icons/paw-print.svg" alt="" />
+          </span>
+          <span class="login-hero__logo-text">
+            Hope <span class="logo__span">&amp;</span> Paws
+          </span>
+        </a>
+
+        <div class="login-hero__headline">
+          <p class="login-hero__eyebrow fs-11 fw-bold text-coral-deep">
+            SMALL HELP. BIG TAIL WAGS.
+          </p>
+          <h1 class="login-hero__title">
+            Become a
+            <span class="accent">hero.</span>
+          </h1>
+          <p class="login-hero__text fs-16 text-soft">
+            Create an account, get 50 Wags as a welcome gift and spend them on
+            treats for shelter friends.
+          </p>
+        </div>
+
+        <div class="login-hero__pet" aria-hidden="true">
+          <div class="login-hero__pet-photo">🐈</div>
+          <div class="login-hero__pet-info">
+            <span class="fs-18 fw-bold">Luna</span>
+            <span class="fs-12 text-muted">1 year</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <section class="login-form-column">
+        <form class="login-form" data-url="/api/register">
+          <div class="login-form__head">
+            <h2 class="login-form__title">Create account</h2>
+            <p class="fs-16 text-muted">
+              It takes less than a minute. Your first 50 Wags are on us.
+            </p>
+          </div>
+
+          <div class="login-form__fields">
+            <div class="field">
+              <label class="field__label" for="name">Name</label>
+              <div class="field__control">
+                <span
+                  class="field__icon field__icon--paw"
+                  aria-hidden="true"
+                ></span>
+                <input
+                  id="name"
+                  type="text"
+                  name="name"
+                  placeholder="Sarah M."
+                  autocomplete="name"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="email">Email</label>
+              <div class="field__control">
+                <span
+                  class="field__icon field__icon--mail"
+                  aria-hidden="true"
+                ></span>
+                <input
+                  id="email"
+                  type="email"
+                  name="email"
+                  placeholder="hero@hopeandpaws.org"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="password">Password</label>
+              <div class="field__control">
+                <span
+                  class="field__icon field__icon--lock"
+                  aria-hidden="true"
+                ></span>
+                <input
+                  id="password"
+                  type="password"
+                  name="password"
+                  placeholder="••••••••••"
+                  autocomplete="new-password" minlength="6"
+                  required
+                />
+                <button
+                  type="button"
+                  class="field__toggle"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                  data-toggle-password="password"
+                >
+                  <span
+                    class="field__icon field__icon--eye"
+                    aria-hidden="true"
+                  ></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="login-form__error" hidden></p>
+
+          <button
+            type="submit"
+            class="button button--primary"
+            data-loading-text="Creating account…"
+          >
+            Create account
+            <span class="button__icon" aria-hidden="true"></span>
+          </button>
+
+          <div class="login-form__divider">or</div>
+
+          <a href="index.html" class="button button--outline"
+            >Continue as guest</a
+          >
+
+          <p class="login-form__signup">
+            Already have an account?
+            <a href="login.html" class="login-form__link">Sign in</a>
+          </p>
+        </form>
+      </section>
+    </main>
+    <script src="js/main.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

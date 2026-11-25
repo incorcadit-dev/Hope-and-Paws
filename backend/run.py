@@ -1,25 +1,36 @@
-import hashlib
 import os
-import secrets
 from datetime import datetime
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 from starlette.middleware.sessions import SessionMiddleware
 
-from database import Base, engine, get_db
+from auth import check_password, hash_password
+from database import Base, SessionLocal, engine, get_db
 from models import Favorite, Pet, PetTreat, Purchase, Sponsorship, Subscriber, Treat, User
+from seed import fill_database
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 Base.metadata.create_all(engine)
+with SessionLocal() as db:
+    if db.query(Pet).count() == 0:
+        fill_database(db)
 
 app = FastAPI()
 app.add_middleware(SessionMiddleware, secret_key=os.getenv("SECRET_KEY", "dev-secret"))
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r"http://(localhost|127\.0\.0\.1):\d+",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class RegisterForm(BaseModel):
@@ -35,18 +46,6 @@ class LoginForm(BaseModel):
 
 class SubscribeForm(BaseModel):
     email: str
-
-
-def hash_password(password, salt=None):
-    if salt is None:
-        salt = secrets.token_hex(16)
-    hashed = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 200000)
-    return salt + "$" + hashed.hex()
-
-
-def check_password(password, password_hash):
-    salt = password_hash.split("$")[0]
-    return secrets.compare_digest(hash_password(password, salt), password_hash)
 
 
 def get_initials(name):
@@ -198,7 +197,7 @@ def get_pet(slug: str, request: Request, db: Session = Depends(get_db)):
             "description": treat.description,
             "category": treat.category,
             "price": treat.price,
-            "emoji": treat.emoji,
+            "photo": treat.photo,
             "color": treat.color,
             "is_fave": pet_treat.is_fave,
             "gifted": treat.id in gifted,

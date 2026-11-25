@@ -6,32 +6,40 @@
 
 ## Структура
 - `frontend/` — вёрстка (HTML/CSS/JS)
-  - `index.html` — каталог, `login.html` — вход, `pet.html` — страница питомца
-  - `css/variables.css` — цвета, шрифты, отступы из Style Guide
-  - `css/components/` — header, footer, кнопки, карточки
-  - `css/pages/` — стили отдельных страниц
-- `backend/` — сервер на Flask + PostgreSQL
-  - `app/models.py` — таблицы: users, pets, treats, purchases
-  - `app/routes/` — API (`/api/pets`, `/api/pets/<slug>`)
+  - `index.html` — каталог, `pet.html?pet=luna` — страница питомца
+  - `login.html` — вход, `register.html` — регистрация
+  - `js/main.js` — общий код (шапка, галерея, избранное)
+  - `js/catalog.js`, `js/pet.js`, `js/login.js` — код страниц
+- `backend/` — сервер на FastAPI + SQLAlchemy
+  - `run.py` — API
+  - `models.py` — таблицы
+  - `seed.py` — тестовые питомцы, угощения и пользователи для топа
+  - `auth.py` — хеширование паролей
 
 ## Запуск
 
 ```bash
-# 1. PostgreSQL (один раз)
-brew install postgresql@17
-brew services start postgresql@17
-createdb hope_and_paws
-
-# 2. Сервер
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-flask db init              # только первый раз
-flask db migrate -m "init"
-flask db upgrade
-flask run
+uvicorn run:app --reload
 ```
 
-Сайт и API открываются на http://127.0.0.1:5000
+Сайт открывается на http://127.0.0.1:8000. Через Live Server тоже работает
+(http://127.0.0.1:5500/frontend/index.html), но сервер на 8000 должен быть запущен.
+
+При первом запуске база заполняется сама. Сбросить её к начальным данным: `python seed.py`
+
+Тестовый аккаунт: `demo@hopeandpaws.org` / `paws1234`
+
+По умолчанию база — SQLite (файл `backend/hope_and_paws.db`). Для PostgreSQL добавь `DATABASE_URL` в `.env`,
+например `postgresql+psycopg://user:password@localhost:5432/hope_and_paws`, и поставь `pip install "psycopg[binary]"`.
+
+## API
+- `POST /api/register`, `POST /api/login`, `POST /api/logout`, `GET /api/me`
+- `GET /api/pets`, `GET /api/pets/{slug}`
+- `POST /api/pets/{slug}/favorite`, `POST /api/pets/{slug}/sponsor`
+- `POST /api/pets/{slug}/treats/{id}/buy`
+- `GET /api/leaderboard`, `POST /api/subscribe`

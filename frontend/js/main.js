@@ -1,41 +1,79 @@
-document.querySelectorAll("[data-toggle-password]").forEach((button) => {
-  const input = document.getElementById(button.dataset.togglePassword);
-  if (!input) return;
+let currentUser = { logged_in: false };
 
-  button.addEventListener("click", () => {
-    const isHidden = input.type === "password";
-    input.type = isHidden ? "text" : "password";
-    button.setAttribute("aria-pressed", String(isHidden));
-    button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+const API_HOST = window.location.hostname || "127.0.0.1";
+const API_URL = window.location.port === "8000" ? "" : `http://${API_HOST}:8000`;
+
+async function api(url, options = {}) {
+  const response = await fetch(API_URL + url, {
+    method: options.method || "GET",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: options.body ? JSON.stringify(options.body) : undefined,
   });
-});
+  const data = await response.json();
+  if (response.status === 401) {
+    window.location.href = "login.html";
+  }
+  if (!response.ok) {
+    if (typeof data.detail === "string") {
+      throw new Error(data.detail);
+    }
+    throw new Error("Please check the form and try again");
+  }
+  return data;
+}
 
-document.querySelectorAll("form").forEach((form) => {
-  form.addEventListener("submit", () => {
-    const button = form.querySelector('[type="submit"]');
-    if (!button || button.getAttribute("aria-busy") === "true") return;
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
 
-    button.setAttribute("aria-busy", "true");
-    button.disabled = true;
-    const label = button.dataset.loadingText;
-    const text = [...button.childNodes].find(
-      (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
-    );
-    if (label && text) text.textContent = ` ${label} `;
+function formatNumber(number) {
+  return number.toLocaleString("en-US");
+}
+
+function showBalance(wags) {
+  currentUser.wags = wags;
+  document.querySelectorAll(".balance-number").forEach((item) => {
+    item.textContent = formatNumber(wags);
   });
-});
+  document.dispatchEvent(new Event("balancechange"));
+}
 
-document.querySelectorAll(".card__fav").forEach((button) => {
-  button.addEventListener("click", () => {
-    const isOn = button.getAttribute("aria-pressed") === "true";
-    button.setAttribute("aria-pressed", String(!isOn));
-    button.classList.remove("is-popping");
-    void button.offsetWidth;
-    button.classList.add("is-popping");
+async function loadHeader() {
+  try {
+    currentUser = await api("/api/me");
+  } catch (error) {
+    currentUser = { logged_in: false };
+  }
+  const accountBox = document.querySelector(".acc__info");
+  if (!accountBox) return;
+
+  if (!currentUser.logged_in) {
+    accountBox.innerHTML = '<a href="login.html" class="back-link fs-13 fw-bold">Sign in</a>';
+    return;
+  }
+
+  showBalance(currentUser.wags);
+  document.querySelector(".avatar div").textContent = currentUser.initials;
+
+  document.querySelector(".balance__plus-button").addEventListener("click", async () => {
+    const data = await api("/api/me/wags", { method: "POST" });
+    showBalance(data.wags);
   });
-});
 
-document.querySelectorAll("[data-gallery]").forEach((gallery) => {
+  const avatar = document.querySelector(".avatar");
+  avatar.title = "Log out";
+  avatar.addEventListener("click", async () => {
+    if (confirm("Log out of Hope & Paws?")) {
+      await api("/api/logout", { method: "POST" });
+      window.location.href = "index.html";
+    }
+  });
+}
+
+function initGallery(gallery) {
   const track = gallery.querySelector(".card__gallery");
   const dots = gallery.querySelector(".card__dots");
   const slides = [...track.children];
@@ -68,24 +106,46 @@ document.querySelectorAll("[data-gallery]").forEach((gallery) => {
     track.scrollBy({ left: step * track.clientWidth });
   });
   update();
-});
+}
 
-document.querySelectorAll(".filters").forEach((group) => {
-  const buttons = [...group.querySelectorAll("[data-filter]")];
-  const treats = document.querySelectorAll(".treat");
+function initFavorite(button, slug) {
+  button.addEventListener("click", async () => {
+    if (!currentUser.logged_in) {
+      window.location.href = "login.html";
+      return;
+    }
+    const data = await api(`/api/pets/${slug}/favorite`, { method: "POST" });
+    button.setAttribute("aria-pressed", String(data.is_favorite));
+    button.classList.remove("is-popping");
+    void button.offsetWidth;
+    button.classList.add("is-popping");
+  });
+}
 
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      buttons.forEach((item) => {
-        item.setAttribute("aria-pressed", String(item === button));
-      });
-      treats.forEach((treat) => {
-        const visible =
-          filter === "all" ||
-          (filter === "fave" ? treat.hasAttribute("data-fave") : treat.dataset.category === filter);
-        treat.hidden = !visible;
-      });
-    });
+document.querySelectorAll("[data-toggle-password]").forEach((button) => {
+  const input = document.getElementById(button.dataset.togglePassword);
+  if (!input) return;
+
+  button.addEventListener("click", () => {
+    const isHidden = input.type === "password";
+    input.type = isHidden ? "text" : "password";
+    button.setAttribute("aria-pressed", String(isHidden));
+    button.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
   });
 });
+
+document.querySelectorAll(".footer__newsletter").forEach((form) => {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const input = form.querySelector("input");
+    try {
+      await api("/api/subscribe", { method: "POST", body: { email: input.value } });
+      input.value = "";
+      input.placeholder = "Thanks for subscribing!";
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+});
+
+const headerReady = loadHeader();

@@ -54,7 +54,7 @@
           </div>
         </div>
 
-        <a href="#" class="login-hero__gift">
+        <a href="register.html" class="login-hero__gift">
           <span class="login-hero__gift-coin">
             <img src="./assets/icons/wag-coin.svg" alt="" />
           </span>
@@ -67,7 +67,7 @@
       </aside>
 
       <section class="login-form-column">
-        <form class="login-form" action="index.html" method="get">
+        <form class="login-form" data-url="/api/login">
           <div class="login-form__head">
             <h2 class="login-form__title">Sign in</h2>
             <p class="fs-16 text-muted">
@@ -125,13 +125,15 @@
             </div>
           </div>
 
+          <p class="login-form__error" hidden></p>
+
           <div class="login-form__options">
             <label class="checkbox">
               <input type="checkbox" name="remember" checked />
               <span class="checkbox__box" aria-hidden="true"></span>
               Remember me
             </label>
-            <a href="#" class="login-form__link">Forgot password?</a>
+            <a href="mailto:hello@hopeandpaws.org" class="login-form__link">Forgot password?</a>
           </div>
 
           <button
@@ -151,11 +153,12 @@
 
           <p class="login-form__signup">
             New to Hope &amp; Paws?
-            <a href="#" class="login-form__link">Create account</a>
+            <a href="register.html" class="login-form__link">Create account</a>
           </p>
         </form>
       </section>
     </main>
     <script src="js/main.js"></script>
+    <script src="js/login.js"></script>
   </body>
 </html>

@@ -46,7 +46,7 @@ class Treat(Base):
     description = Column(String(255))
     category = Column(String(20), nullable=False)
     price = Column(Integer, nullable=False)
-    emoji = Column(String(10))
+    photo = Column(String(100))
     color = Column(String(20))
 
 

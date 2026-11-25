@@ -2,7 +2,7 @@ import random
 
 from database import Base, SessionLocal, engine
 from models import Pet, PetTreat, Purchase, Sponsorship, Treat, User
-from run import hash_password
+from auth import hash_password
 
 PETS = [
     {
@@ -213,34 +213,34 @@ PETS = [
 
 TREATS = {
     "cat": [
-        ("Tuna Bites", "Soft tuna morsels", "food", 12, "🐟", "blue"),
-        ("Salmon Crunch", "Crispy wild salmon", "food", 18, "🍣", "peach"),
-        ("Warm Cat Milk", "Lactose-free, creamy", "food", 6, "🥛", "lavender"),
-        ("Catnip Mouse", "Squeaky, extra fluffy", "toy", 8, "🐭", "sage"),
-        ("Yarn Ball", "Endless tangle fun", "toy", 9, "🧶", "pink"),
-        ("Laser Pointer", "Chase the red dot", "toy", 15, "🔦", "yellow"),
-        ("Cozy Bed", "Plush nap spot", "comfort", 40, "🛏️", "lavender"),
-        ("Cat Tree", "Three levels of climbing", "comfort", 1500, "🌳", "sage"),
+        ("Tuna Bites", "Soft tuna morsels", "food", 12, "blue"),
+        ("Salmon Crunch", "Crispy wild salmon", "food", 18, "peach"),
+        ("Warm Cat Milk", "Lactose-free, creamy", "food", 6, "lavender"),
+        ("Catnip Mouse", "Squeaky, extra fluffy", "toy", 8, "sage"),
+        ("Yarn Ball", "Endless tangle fun", "toy", 9, "pink"),
+        ("Laser Pointer", "Chase the red dot", "toy", 15, "yellow"),
+        ("Cozy Bed", "Plush nap spot", "comfort", 40, "lavender"),
+        ("Cat Tree", "Three levels of climbing", "comfort", 1500, "sage"),
     ],
     "dog": [
-        ("Chicken Jerky", "Slow-dried chicken strips", "food", 14, "🍗", "peach"),
-        ("Beef Bone", "Long-lasting chew", "food", 10, "🦴", "yellow"),
-        ("Peanut Biscuits", "Crunchy peanut butter bites", "food", 7, "🍪", "lavender"),
-        ("Tennis Ball", "Bouncy and bright", "toy", 6, "🎾", "sage"),
-        ("Rope Tug", "For tug of war", "toy", 9, "🪢", "blue"),
-        ("Squeaky Duck", "Very loud, very fun", "toy", 8, "🦆", "pink"),
-        ("Fleece Blanket", "Soft and warm", "comfort", 25, "🧣", "lavender"),
-        ("Orthopedic Bed", "Memory foam comfort", "comfort", 1200, "🛏️", "sage"),
+        ("Chicken Jerky", "Slow-dried chicken strips", "food", 14, "peach"),
+        ("Beef Bone", "Long-lasting chew", "food", 10, "yellow"),
+        ("Peanut Biscuits", "Crunchy peanut butter bites", "food", 7, "lavender"),
+        ("Tennis Ball", "Bouncy and bright", "toy", 6, "sage"),
+        ("Rope Tug", "For tug of war", "toy", 9, "blue"),
+        ("Squeaky Duck", "Very loud, very fun", "toy", 8, "pink"),
+        ("Fleece Blanket", "Soft and warm", "comfort", 25, "lavender"),
+        ("Orthopedic Bed", "Memory foam comfort", "comfort", 1200, "sage"),
     ],
     "other": [
-        ("Baby Carrots", "Sweet and crunchy", "food", 5, "🥕", "peach"),
-        ("Timothy Hay", "Fresh bale of hay", "food", 8, "🌾", "yellow"),
-        ("Fresh Greens", "Lettuce and herbs mix", "food", 6, "🥬", "sage"),
-        ("Apple Chips", "Dried apple snacks", "food", 7, "🍎", "pink"),
-        ("Willow Ball", "Safe to chew", "toy", 6, "🧺", "blue"),
-        ("Play Tunnel", "Hide and zoom", "toy", 20, "🌀", "lavender"),
-        ("Hideout House", "Wooden bunny hut", "comfort", 35, "🏠", "sage"),
-        ("Big Playpen", "Room to run", "comfort", 900, "🏡", "blue"),
+        ("Baby Carrots", "Sweet and crunchy", "food", 5, "peach"),
+        ("Timothy Hay", "Fresh bale of hay", "food", 8, "yellow"),
+        ("Fresh Greens", "Lettuce and herbs mix", "food", 6, "sage"),
+        ("Apple Chips", "Dried apple snacks", "food", 7, "pink"),
+        ("Willow Ball", "Safe to chew", "toy", 6, "blue"),
+        ("Play Tunnel", "Hide and zoom", "toy", 20, "lavender"),
+        ("Hideout House", "Wooden bunny hut", "comfort", 35, "sage"),
+        ("Big Playpen", "Room to run", "comfort", 900, "blue"),
     ],
 }
 
@@ -271,17 +271,15 @@ def buy_until(db, user, pet, treats, target, rng):
         spent += treat.price
 
 
-def main():
-    Base.metadata.drop_all(engine)
-    Base.metadata.create_all(engine)
-    db = SessionLocal()
+def fill_database(db):
     rng = random.Random(7)
 
     treats_by_species = {}
     for species, items in TREATS.items():
         treats_by_species[species] = []
-        for name, description, category, price, emoji, color in items:
-            treat = Treat(name=name, description=description, category=category, price=price, emoji=emoji, color=color)
+        for name, description, category, price, color in items:
+            photo = name.lower().replace(" ", "-") + ".jpg"
+            treat = Treat(name=name, description=description, category=category, price=price, photo=photo, color=color)
             db.add(treat)
             treats_by_species[species].append(treat)
     db.commit()
@@ -315,6 +313,13 @@ def main():
     db.add(Purchase(user_id=demo.id, pet_id=luna.id, treat_id=cozy_bed.id, price=cozy_bed.price))
     buy_until(db, demo, pets["pepper"], cat_treats, 600, rng)
     db.commit()
+
+
+def main():
+    Base.metadata.drop_all(engine)
+    Base.metadata.create_all(engine)
+    db = SessionLocal()
+    fill_database(db)
     db.close()
     print("Database is ready")
 
