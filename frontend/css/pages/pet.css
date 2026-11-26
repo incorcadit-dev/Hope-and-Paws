@@ -1,23 +1,15 @@
-.eyebrow {
-  font-size: var(--fs-11);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-widest);
-  line-height: normal;
-  color: var(--coral-ink);
-  text-transform: uppercase;
-}
 
-.eyebrow--deep {
-  color: var(--coral-deep);
-}
 
 .label {
-  font-size: var(--fs-11);
+  font-size: var(--fs-14);
   font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-wider);
   line-height: normal;
-  color: var(--text-muted);
-  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.pet-hero__meta {
+  font-size: var(--fs-15);
+  color: var(--text-soft);
 }
 
 .section-title {
@@ -60,27 +52,10 @@
   min-width: 0;
 }
 
-.pet-hero__eyebrow {
-  font-size: var(--fs-11);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-wider);
-  line-height: normal;
-  color: var(--coral-ink);
-  text-transform: uppercase;
-}
-
-.pet-hero__eyebrow span {
-  margin-inline: 0.7em;
-}
-
 .pet-hero__title {
   font-size: 42px;
   letter-spacing: var(--ls-tight);
   line-height: 48px;
-}
-
-.pet-hero__title .accent {
-  letter-spacing: var(--ls-accent);
 }
 
 .pet-hero__text {
@@ -215,8 +190,15 @@
   width: 88px;
   height: 88px;
   border-radius: 16px;
+  overflow: hidden;
   background-color: var(--tile-bg);
-  font-size: 40px;
+}
+
+.moment__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 80%;
 }
 
 .moment__caption {
@@ -224,13 +206,6 @@
   flex-direction: column;
   gap: var(--space-1);
   min-width: 0;
-}
-
-.moment__num {
-  font-size: var(--fs-12);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.04em;
-  color: var(--coral-ink);
 }
 
 .moment__title {
@@ -312,11 +287,20 @@
   font-weight: var(--fw-bold);
   line-height: normal;
   cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease;
 }
 
 .filter:hover {
-  border-color: var(--border-strong);
+  border-color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.filter:active {
+  transform: translateY(1px) scale(0.97);
 }
 
 .filter[aria-pressed="true"] {
@@ -436,8 +420,8 @@
 
   .moment__photo {
     width: auto;
-    height: 128px;
-    font-size: 56px;
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
 
   .moment__caption {
@@ -507,8 +491,7 @@
   }
 
   .moment__photo {
-    height: 150px;
-    font-size: 64px;
+    height: auto;
   }
 
   .shop {

@@ -30,10 +30,8 @@ function heroHtml() {
         </button>
       </div>
       <div class="pet-hero__info">
-        <p class="pet-hero__eyebrow">
-          Looking for a hero<span aria-hidden="true">·</span>${escapeHtml(pet.breed)}<span aria-hidden="true">·</span>${escapeHtml(pet.age)}
-        </p>
-        <h1 class="pet-hero__title">Hi, I’m <span class="accent">${escapeHtml(pet.name)}.</span></h1>
+        <h1 class="pet-hero__title">Hi, I'm ${escapeHtml(pet.name)}.</h1>
+        <p class="pet-hero__meta">${escapeHtml(pet.breed)}, ${escapeHtml(pet.age)}. Looking for a sponsor.</p>
         <p class="pet-hero__text">${escapeHtml(pet.intro)}</p>
         <div class="pet-hero__loves">
           <p class="label">What ${escapeHtml(pet.name)} loves</p>
@@ -41,10 +39,15 @@ function heroHtml() {
         </div>
         <div class="pet-hero__actions">
           <a href="#sponsor" class="button button--primary pet-hero__sponsor">Sponsor ${escapeHtml(pet.name)} ${HEART}</a>
-          <p class="fs-13 text-muted">Secure monthly sponsorship · cancel anytime</p>
+          <p class="fs-13 text-muted">Monthly sponsorship · cancel anytime</p>
         </div>
       </div>
     </section>`;
+}
+
+function momentPhoto(index) {
+  const photo = pet.photos[(index + 1) % pet.photos.length];
+  return `<img src="./assets/images/pets/${photo.src}" alt="${escapeHtml(photo.alt)}" loading="lazy" />`;
 }
 
 function storyHtml() {
@@ -60,9 +63,8 @@ function storyHtml() {
     .map((moment, index) => {
       return `
         <li class="moment">
-          <div class="moment__photo tile--${moment.color}" aria-hidden="true">${moment.emoji}</div>
+          <div class="moment__photo tile--${moment.color}">${momentPhoto(index)}</div>
           <div class="moment__caption">
-            <p class="moment__num">${String(index + 1).padStart(2, "0")}</p>
             <p class="moment__title">${escapeHtml(moment.title)}</p>
             <p class="moment__meta">${escapeHtml(moment.meta)}</p>
           </div>
@@ -73,7 +75,6 @@ function storyHtml() {
   return `
     <section class="story">
       <div class="story__intro">
-        <p class="eyebrow">The road to safety</p>
         <h2 class="section-title">How ${escapeHtml(pet.name)} came to us</h2>
         <ul class="facts">${facts}</ul>
       </div>
@@ -96,7 +97,6 @@ function shopHtml() {
     <section class="shop" id="treats">
       <div class="shop__head">
         <div class="shop__heading">
-          <p class="eyebrow">Treat shop</p>
           <h2 class="section-title">Treats ${escapeHtml(pet.name)} loves</h2>
         </div>
         <div class="filters" role="group" aria-label="Filter treats">
@@ -116,9 +116,8 @@ function sponsorHtml() {
     <section class="sponsor" id="sponsor">
       <div class="sponsor__band">
         <div class="sponsor__text">
-          <p class="eyebrow eyebrow--deep">Be part of the next chapter</p>
-          <h2 class="section-title">Help ${escapeHtml(pet.name)} feel at home.</h2>
-          <p class="sponsor__desc">Sponsors get a monthly photo update and a thank-you note straight from ${escapeHtml(pet.name)}.</p>
+          <h2 class="section-title">Sponsor ${escapeHtml(pet.name)}</h2>
+          <p class="sponsor__desc">Sponsors get a monthly photo update and a note from the shelter about ${escapeHtml(pet.name)}.</p>
           <div class="progress">
             <div class="progress__label">
               <span class="progress__count"></span>
@@ -131,7 +130,7 @@ function sponsorHtml() {
         </div>
         <div class="sponsor__action">
           <button type="button" class="button button--primary sponsor__button"></button>
-          <p class="fs-12 text-soft">Secure monthly sponsorship · Cancel anytime</p>
+          <p class="fs-13 text-soft">Monthly sponsorship · cancel anytime</p>
         </div>
       </div>
     </section>`;
@@ -153,7 +152,7 @@ function treatHtml(treat) {
   const priceClass = locked ? "treat__price treat__price--locked" : "treat__price";
   const fave = treat.is_fave ? " data-fave" : "";
   const badge = treat.is_fave
-    ? `<span class="treat__badge"><span class="card-icon card-icon--heart" aria-hidden="true"></span>${escapeHtml(pet.name)}’s fave</span>`
+    ? `<span class="treat__badge"><span class="card-icon card-icon--heart" aria-hidden="true"></span>${escapeHtml(pet.name)}'s fave</span>`
     : "";
   const category = treat.category.charAt(0).toUpperCase() + treat.category.slice(1);
 
@@ -229,7 +228,7 @@ function showSponsors() {
 
   const button = document.querySelector(".sponsor__button");
   if (pet.is_sponsor) {
-    button.textContent = `Thank you for sponsoring ${pet.name}!`;
+    button.textContent = `You sponsor ${pet.name}`;
     button.disabled = true;
   } else {
     button.innerHTML = `Sponsor ${escapeHtml(pet.name)} ${HEART}`;
@@ -253,12 +252,12 @@ async function loadPet() {
   try {
     pet = await api(`/api/pets/${slug}`);
   } catch (error) {
-    const title = error.message === "Pet not found" ? "Pet not found" : "Can’t reach the server";
+    const title = error.message === "Pet not found" ? "Pet not found" : "Can't reach the server";
     main.innerHTML = '<section class="shop"><h1 class="section-title">' + title + '</h1><a href="index.html" class="back-link fs-13 fw-bold">All animals</a></section>';
     return;
   }
 
-  document.title = `${pet.name} — Hope & Paws`;
+  document.title = `${pet.name} · Hope & Paws`;
   main.innerHTML = heroHtml() + storyHtml() + shopHtml() + sponsorHtml();
 
   initGallery(main.querySelector("[data-gallery]"));
@@ -274,6 +273,8 @@ async function loadPet() {
 
   showTreats();
   showSponsors();
+  animateIn(main.querySelectorAll(".pet-hero, .story, .shop__head, .sponsor__band"), 0);
+  animateIn(main.querySelectorAll(".treat"));
 }
 
 document.addEventListener("balancechange", () => {

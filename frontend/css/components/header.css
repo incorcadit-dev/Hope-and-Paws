@@ -81,6 +81,16 @@ header {
   display: grid;
   place-items: center;
   cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.25s ease;
+}
+
+.balance__plus-button:hover {
+  background-color: var(--coral-strong);
+  transform: rotate(90deg) scale(1.08);
+}
+
+.balance__plus-button:active {
+  transform: rotate(90deg) scale(0.92);
 }
 
 .balance__plus-button img {
@@ -190,4 +200,9 @@ header {
 
 .avatar {
   cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.06);
 }

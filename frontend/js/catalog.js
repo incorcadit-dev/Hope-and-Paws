@@ -29,16 +29,15 @@ function petCard(pet) {
       </div>
       <div class="card__main-content">
         <div>
-          <div class="card__breed">${escapeHtml(pet.breed.toUpperCase())}</div>
           <div class="pet__info">
             <div class="pet__name">${escapeHtml(pet.name)}</div>
             <div class="pet__age">${escapeHtml(pet.age)}</div>
           </div>
+          <div class="card__breed">${escapeHtml(pet.breed)}</div>
         </div>
         <div class="card__loves">
           <div class="card__chip-container">${chips}</div>
         </div>
-        <div class="card__divider"></div>
         <a href="pet.html?pet=${pet.slug}" class="card__action">
           Meet ${escapeHtml(pet.name)} &amp; shop treats
           <span class="card__action-btn">
@@ -55,7 +54,7 @@ async function loadPets() {
   try {
     pets = await api("/api/pets");
   } catch (error) {
-    box.innerHTML = '<p class="fs-16 text-muted">Can’t load the animals. Start the server: <b>uvicorn run:app --reload</b></p>';
+    box.innerHTML = '<p class="fs-16 text-muted">Can\'t load the animals. Start the server: <b>uvicorn run:app --reload</b></p>';
     return;
   }
   box.innerHTML = pets.map(petCard).join("");
@@ -64,6 +63,7 @@ async function loadPets() {
     initGallery(card.querySelector("[data-gallery]"));
     initFavorite(card.querySelector(".card__fav"), pets[index].slug);
   });
+  animateIn(box.querySelectorAll(".card"));
 }
 
 function setupFilters() {
@@ -84,11 +84,9 @@ function setupFilters() {
 }
 
 function leaderboardRow(person, index) {
-  const rank = String(index + 1).padStart(2, "0");
   const topClass = index === 0 ? " leaderboard__row--top" : "";
   return `
     <li class="leaderboard__row${topClass}">
-      <span class="leaderboard__rank">${rank}</span>
       <span class="leaderboard__avatar leaderboard__avatar--${AVATAR_COLORS[index]}" aria-hidden="true">${escapeHtml(person.initials)}</span>
       <div class="leaderboard__person">
         <p class="leaderboard__name">${escapeHtml(person.name)}</p>
@@ -118,11 +116,11 @@ async function loadLeaderboard() {
 
   const message = document.querySelector(".your-rank__message p");
   if (data.me === null) {
-    message.textContent = "Sign in to see how many Wags you’ve spent this month.";
+    message.textContent = "Sign in to see how many Wags you've spent this month.";
   } else if (data.me.in_top) {
-    message.textContent = `You’ve spent ${formatNumber(data.me.spent)} Wags this month — you’re in the top 5!`;
+    message.textContent = `You've spent ${formatNumber(data.me.spent)} Wags this month. You're in the top 5.`;
   } else {
-    message.textContent = `You’ve spent ${formatNumber(data.me.spent)} Wags this month — ${formatNumber(data.me.to_top)} more to reach the top 5.`;
+    message.textContent = `You've spent ${formatNumber(data.me.spent)} Wags this month. Spend ${formatNumber(data.me.to_top)} more to reach the top 5.`;
   }
 }
 

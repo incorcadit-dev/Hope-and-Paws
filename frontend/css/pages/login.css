@@ -38,11 +38,6 @@
   gap: 14px;
 }
 
-.login-hero__eyebrow {
-  letter-spacing: var(--ls-widest);
-  line-height: normal;
-}
-
 .login-hero__title {
   display: flex;
   flex-direction: column;
@@ -50,11 +45,6 @@
   font-size: 42px;
   line-height: 1;
   letter-spacing: var(--ls-tight);
-}
-
-.login-hero__title .accent {
-  letter-spacing: var(--ls-accent);
-  color: var(--coral-ink);
 }
 
 .login-hero__text {
@@ -455,4 +445,14 @@
   .login-hero__pet {
     display: none;
   }
+}
+
+.login-hero__pet-photo {
+  overflow: hidden;
+}
+
+.login-hero__pet-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

@@ -33,6 +33,12 @@
   background-color: var(--white);
   box-shadow: var(--shadow-treat-card);
   line-height: normal;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.treat:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-float);
 }
 
 .treat[hidden] {
@@ -71,10 +77,8 @@
   border-radius: var(--radius-pill);
   background-color: var(--coral-ink);
   color: var(--white);
-  font-size: var(--fs-11);
+  font-size: var(--fs-13);
   font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -86,15 +90,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: 0 var(--space-3);
+  padding: var(--space-3) var(--space-3) 0;
 }
 
 .treat__category {
-  font-size: var(--fs-11);
+  font-size: var(--fs-13);
   font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-wider);
-  color: var(--text-muted);
-  text-transform: uppercase;
+  color: var(--text-soft);
 }
 
 .treat__name {
@@ -114,7 +116,7 @@
   align-items: flex-start;
   gap: 10px;
   margin-top: auto;
-  padding: 6px var(--space-3) 0;
+  padding: var(--space-4) var(--space-3) var(--space-3);
 }
 
 .treat__price {
@@ -152,7 +154,16 @@
   font-weight: var(--fw-bold);
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.1s, box-shadow 0.1s;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.25s ease;
+}
+
+.treat__btn:not(:disabled):hover {
+  background-color: var(--coral-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--coral-dark);
 }
 
 .treat__btn:active {
@@ -177,7 +188,7 @@
   background-color: var(--border);
   box-shadow: none;
   color: var(--text-soft);
-  font-size: var(--fs-12);
+  font-size: var(--fs-13);
   cursor: not-allowed;
 }
 

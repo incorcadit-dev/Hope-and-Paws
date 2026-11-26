@@ -141,11 +141,42 @@ document.querySelectorAll(".footer__newsletter").forEach((form) => {
     try {
       await api("/api/subscribe", { method: "POST", body: { email: input.value } });
       input.value = "";
-      input.placeholder = "Thanks for subscribing!";
+      input.placeholder = "You are subscribed";
     } catch (error) {
       alert(error.message);
     }
   });
 });
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const revealObserver =
+  "IntersectionObserver" in window && !reduceMotion
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px" },
+      )
+    : null;
+
+function animateIn(elements, step = 80) {
+  if (!revealObserver) return;
+  [...elements].forEach((element, index) => {
+    element.classList.add("reveal");
+    element.style.setProperty("--reveal-delay", `${(index % 4) * step}ms`);
+    revealObserver.observe(element);
+  });
+}
+
+animateIn(
+  document.querySelectorAll(
+    ".hero, .instruction-section__card, .top-spenders__head, .leaderboard, .your-rank, .footer__card, .login-hero, .login-form",
+  ),
+  0,
+);
 
 const headerReady = loadHeader();

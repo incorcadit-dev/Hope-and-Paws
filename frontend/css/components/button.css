@@ -9,7 +9,12 @@
   font-weight: var(--fw-bold);
   line-height: normal;
   cursor: pointer;
-  transition: transform 0.1s, box-shadow 0.1s, opacity 0.2s;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.2s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .button[aria-busy="true"] {
@@ -42,6 +47,12 @@
   font-size: var(--fs-16);
 }
 
+.button--primary:not(:disabled):hover {
+  background-color: var(--coral-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--coral-dark);
+}
+
 .button--primary:active {
   transform: translateY(3px);
   box-shadow: 0 2px 0 var(--coral-dark);
@@ -56,7 +67,12 @@
 }
 
 .button--outline:hover {
-  border-color: var(--border-strong);
+  border-color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.button--outline:active {
+  transform: translateY(1px);
 }
 
 .button__icon {

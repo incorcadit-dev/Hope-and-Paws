@@ -59,9 +59,8 @@
 }
 
 .footer__label {
-  font-size: var(--fs-11);
+  font-size: var(--fs-13);
   font-weight: var(--fw-bold);
-  letter-spacing: var(--ls-widest);
   color: var(--coral);
 }
 
@@ -133,6 +132,16 @@
   background-color: var(--coral);
   color: var(--white);
   cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.25s ease;
+}
+
+.footer__submit:hover {
+  background-color: var(--coral-strong);
+  transform: translateX(2px) scale(1.06);
+}
+
+.footer__submit:active {
+  transform: scale(0.94);
 }
 
 .footer__submit-icon {
@@ -141,11 +150,6 @@
   background-color: currentColor;
   -webkit-mask: url("../../assets/icons/arrow.svg") center / contain no-repeat;
   mask: url("../../assets/icons/arrow.svg") center / contain no-repeat;
-}
-
-.footer__divider {
-  height: 1px;
-  background-color: rgb(255 255 255 / 0.14);
 }
 
 .footer__bottom {
