@@ -1,10 +1,10 @@
-# Фото животных
+# Pet photos
 
-Все снимки с Pexels, лицензия Pexels License (бесплатно, в том числе для коммерческого использования, указание автора не обязательно): https://www.pexels.com/license/
+All photos are from Pexels under the Pexels License (free to use, including commercially, attribution not required): https://www.pexels.com/license/
 
-Страница снимка: https://www.pexels.com/photo/<id>/
+Photo page: https://www.pexels.com/photo/<id>/
 
-| Файлы | Автор | ID на Pexels (по порядку файлов 1–5) |
+| Files | Author | Pexels ID (in file order 1–5) |
 |---|---|---|
 | rocky-1…5 | Gerardo Manzano | 16622022, 16622021, 16622019, 16622023, 16621975 |
 | daisy-1…5 | Gerardo Manzano | 16621878, 16621879, 16621951, 16621954, 16621952 |

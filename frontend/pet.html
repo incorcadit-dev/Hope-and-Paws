@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Hope &amp; Paws</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -36,11 +37,11 @@
         </a>
       </div>
       <div class="acc__info">
-        <div class="profile-content">
+        <div class="profile-content" hidden>
           <div class="balance">
             <img src="./assets/icons/wag-coin.svg" alt="" class="wag-coin" />
             <div class="balance__wrapper">
-              <div class="balance-number fs-16 fw-bold tnum">1,240</div>
+              <div class="balance-number fs-16 fw-bold tnum"></div>
               <div class="wags fs-13 fw-semibold">wags</div>
             </div>
             <button
@@ -51,9 +52,7 @@
               <img src="./assets/icons/plus.svg" alt="" />
             </button>
           </div>
-          <div class="avatar fs-15 fw-bold">
-            <div>HP</div>
-          </div>
+          <button type="button" class="avatar fs-15 fw-bold" aria-label="Log out" title="Log out"></button>
         </div>
       </div>
     </header>
@@ -87,9 +86,7 @@
             </div>
             <div class="footer__column">
               <p class="footer__label">Contact</p>
-              <a href="#" class="footer__link">Instagram</a>
-              <a href="#" class="footer__link">TikTok</a>
-              <a href="#" class="footer__link">Facebook</a>
+              <a href="https://github.com/incorcadit-dev/Hope-and-Paws" class="footer__link">GitHub</a>
               <a href="mailto:hello@hopeandpaws.org" class="footer__link">
                 <span class="footer__email-short">Email us</span>
                 <span class="footer__email-full">hello@hopeandpaws.org</span>
@@ -123,7 +120,6 @@
         </div>
         <div class="footer__bottom">
           <p>© 2026 Hope &amp; Paws</p>
-          <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
         </div>
       </div>
     </footer>

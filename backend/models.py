@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import JSON, Boolean, Column, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, Column, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 
 from database import Base
 
@@ -79,6 +79,7 @@ class Favorite(Base):
 
 class Sponsorship(Base):
     __tablename__ = "sponsorships"
+    __table_args__ = (UniqueConstraint("user_id", "pet_id"),)
 
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)

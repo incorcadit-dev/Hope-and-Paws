@@ -151,6 +151,10 @@
   .instruction__card-container {
     flex-direction: row;
   }
+
+  .instruction__card {
+    flex: 1 1 0;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -209,6 +213,12 @@
   background-color: var(--white);
   border-radius: var(--radius-section);
   box-shadow: var(--shadow-animal-card);
+}
+
+.leaderboard__empty {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--text-muted);
 }
 
 .leaderboard__row {
@@ -305,6 +315,10 @@
   padding: var(--space-4) var(--space-5);
   border-radius: var(--space-5);
   background-color: var(--coral-soft);
+}
+
+.your-rank[hidden] {
+  display: none;
 }
 
 .your-rank__message {

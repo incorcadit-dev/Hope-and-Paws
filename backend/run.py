@@ -1,12 +1,14 @@
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
-from sqlalchemy import func
+from pydantic import BaseModel, Field
+from sqlalchemy import func, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -16,6 +18,8 @@ from models import Favorite, Pet, PetTreat, Purchase, Sponsorship, Subscriber, T
 from seed import fill_database
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+MAX_ID = 2**31 - 1
 
 Base.metadata.create_all(engine)
 with SessionLocal() as db:
@@ -33,19 +37,33 @@ app.add_middleware(
 )
 
 
+# Without "Remember me" the cookie must disappear when the browser closes
+@app.middleware("http")
+async def forget_session(request: Request, call_next):
+    response = await call_next(request)
+    if request.scope.get("session", {}).get("remember") is False and "set-cookie" in response.headers:
+        response.headers["set-cookie"] = re.sub(r"Max-Age=\d+; ?", "", response.headers["set-cookie"])
+    return response
+
+
 class RegisterForm(BaseModel):
-    name: str
-    email: str
-    password: str
+    name: str = Field(max_length=100)
+    email: str = Field(max_length=255)
+    password: str = Field(max_length=128)
 
 
 class LoginForm(BaseModel):
-    email: str
-    password: str
+    email: str = Field(max_length=255)
+    password: str = Field(max_length=128)
+    remember: bool = True
 
 
 class SubscribeForm(BaseModel):
-    email: str
+    email: str = Field(max_length=255)
+
+
+def is_email(text):
+    return EMAIL_PATTERN.fullmatch(text) is not None
 
 
 def get_initials(name):
@@ -114,12 +132,19 @@ def register(form: RegisterForm, request: Request, db: Session = Depends(get_db)
     email = form.email.strip().lower()
     if not name or not email or len(form.password) < 6:
         raise HTTPException(status_code=400, detail="Fill in all fields, password must be at least 6 characters")
+    if not is_email(email):
+        raise HTTPException(status_code=400, detail="Enter a valid email")
     if db.query(User).filter(User.email == email).first():
         raise HTTPException(status_code=400, detail="This email is already registered")
 
     user = User(name=name, email=email, password_hash=hash_password(form.password), wags=50)
     db.add(user)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=400, detail="This email is already registered")
+    request.session.clear()
     request.session["user_id"] = user.id
     return {"ok": True}
 
@@ -129,7 +154,9 @@ def login(form: LoginForm, request: Request, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == form.email.strip().lower()).first()
     if user is None or not check_password(form.password, user.password_hash):
         raise HTTPException(status_code=400, detail="Wrong email or password")
+    request.session.clear()
     request.session["user_id"] = user.id
+    request.session["remember"] = form.remember
     return {"ok": True}
 
 
@@ -155,7 +182,7 @@ def me(request: Request, db: Session = Depends(get_db)):
 @app.post("/api/me/wags")
 def add_wags(request: Request, db: Session = Depends(get_db)):
     user = need_user(request, db)
-    user.wags += 100
+    db.execute(update(User).where(User.id == user.id).values(wags=User.wags + 100))
     db.commit()
     return {"wags": user.wags}
 
@@ -228,22 +255,34 @@ def toggle_favorite(slug: str, request: Request, db: Session = Depends(get_db)):
         db.commit()
         return {"is_favorite": False}
     db.add(Favorite(user_id=user.id, pet_id=pet.id))
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
     return {"is_favorite": True}
 
 
 @app.post("/api/pets/{slug}/treats/{treat_id}/buy")
-def buy_treat(slug: str, treat_id: int, request: Request, db: Session = Depends(get_db)):
+def buy_treat(
+    slug: str,
+    request: Request,
+    treat_id: int = PathParam(ge=1, le=MAX_ID),
+    db: Session = Depends(get_db),
+):
     user = need_user(request, db)
     pet = find_pet(slug, db)
     if db.get(PetTreat, (pet.id, treat_id)) is None:
         raise HTTPException(status_code=404, detail="Treat not found")
 
     treat = db.get(Treat, treat_id)
-    if user.wags < treat.price:
+    # Check and charge in one query, so parallel requests can't overspend
+    charged = db.execute(
+        update(User).where(User.id == user.id, User.wags >= treat.price).values(wags=User.wags - treat.price)
+    )
+    if charged.rowcount == 0:
+        db.rollback()
         raise HTTPException(status_code=400, detail="Not enough Wags")
 
-    user.wags -= treat.price
     db.add(Purchase(user_id=user.id, pet_id=pet.id, treat_id=treat.id, price=treat.price))
     db.commit()
     return {"wags": user.wags}
@@ -253,12 +292,20 @@ def buy_treat(slug: str, treat_id: int, request: Request, db: Session = Depends(
 def sponsor_pet(slug: str, request: Request, db: Session = Depends(get_db)):
     user = need_user(request, db)
     pet = find_pet(slug, db)
-    already = db.query(Sponsorship).filter(Sponsorship.user_id == user.id, Sponsorship.pet_id == pet.id).first()
-    if already is None:
+    # Pressing the button again cancels the sponsorship
+    removed = (
+        db.query(Sponsorship).filter(Sponsorship.user_id == user.id, Sponsorship.pet_id == pet.id).delete()
+    )
+    is_sponsor = removed == 0
+    if is_sponsor:
         db.add(Sponsorship(user_id=user.id, pet_id=pet.id))
-        pet.sponsors += 1
+    step = 1 if is_sponsor else -1
+    db.execute(update(Pet).where(Pet.id == pet.id).values(sponsors=Pet.sponsors + step))
+    try:
         db.commit()
-    return {"sponsors": pet.sponsors, "sponsors_goal": pet.sponsors_goal}
+    except IntegrityError:
+        db.rollback()
+    return {"is_sponsor": is_sponsor, "sponsors": pet.sponsors, "sponsors_goal": pet.sponsors_goal}
 
 
 @app.get("/api/leaderboard")
@@ -300,8 +347,8 @@ def leaderboard(request: Request, db: Session = Depends(get_db)):
         spent = spent_this_month(user.id, db)
         in_top = any(user_id == user.id for user_id, _, _ in rows)
         to_top = 0
-        if not in_top and len(rows) == 5:
-            to_top = rows[-1][1] - spent + 1
+        if not in_top:
+            to_top = rows[-1][1] - spent + 1 if len(rows) == 5 else 1
         result["me"] = {"spent": spent, "in_top": in_top, "to_top": to_top}
     return result
 
@@ -309,11 +356,14 @@ def leaderboard(request: Request, db: Session = Depends(get_db)):
 @app.post("/api/subscribe")
 def subscribe(form: SubscribeForm, db: Session = Depends(get_db)):
     email = form.email.strip().lower()
-    if "@" not in email:
+    if not is_email(email):
         raise HTTPException(status_code=400, detail="Enter a valid email")
     if db.query(Subscriber).filter(Subscriber.email == email).first() is None:
         db.add(Subscriber(email=email))
-        db.commit()
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
     return {"ok": True}
 
 

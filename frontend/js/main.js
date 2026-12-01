@@ -10,10 +10,11 @@ async function api(url, options = {}) {
     headers: { "Content-Type": "application/json" },
     body: options.body ? JSON.stringify(options.body) : undefined,
   });
-  const data = await response.json();
   if (response.status === 401) {
     window.location.href = "login.html";
+    return new Promise(() => {});
   }
+  const data = await response.json().catch(() => ({ detail: "Something went wrong. Please try again" }));
   if (!response.ok) {
     if (typeof data.detail === "string") {
       throw new Error(data.detail);
@@ -27,6 +28,12 @@ function escapeHtml(text) {
   const div = document.createElement("div");
   div.textContent = text;
   return div.innerHTML;
+}
+
+// Cards load after the page, so the browser misses the #anchor on its own
+function scrollToHash() {
+  const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+  if (target) target.scrollIntoView({ behavior: "instant" });
 }
 
 function formatNumber(number) {
@@ -56,19 +63,26 @@ async function loadHeader() {
   }
 
   showBalance(currentUser.wags);
-  document.querySelector(".avatar div").textContent = currentUser.initials;
+  accountBox.querySelector(".profile-content").hidden = false;
 
-  document.querySelector(".balance__plus-button").addEventListener("click", async () => {
-    const data = await api("/api/me/wags", { method: "POST" });
-    showBalance(data.wags);
+  accountBox.querySelector(".balance__plus-button").addEventListener("click", async () => {
+    try {
+      const data = await api("/api/me/wags", { method: "POST" });
+      showBalance(data.wags);
+    } catch (error) {
+      alert(error.message);
+    }
   });
 
-  const avatar = document.querySelector(".avatar");
-  avatar.title = "Log out";
+  const avatar = accountBox.querySelector(".avatar");
+  avatar.textContent = currentUser.initials || "?";
   avatar.addEventListener("click", async () => {
-    if (confirm("Log out of Hope & Paws?")) {
+    if (!confirm("Log out of Hope & Paws?")) return;
+    try {
       await api("/api/logout", { method: "POST" });
       window.location.href = "index.html";
+    } catch (error) {
+      alert(error.message);
     }
   });
 }
@@ -114,7 +128,16 @@ function initFavorite(button, slug) {
       window.location.href = "login.html";
       return;
     }
-    const data = await api(`/api/pets/${slug}/favorite`, { method: "POST" });
+    let data = null;
+    button.disabled = true;
+    try {
+      data = await api(`/api/pets/${slug}/favorite`, { method: "POST" });
+    } catch (error) {
+      alert(error.message);
+      return;
+    } finally {
+      button.disabled = false;
+    }
     button.setAttribute("aria-pressed", String(data.is_favorite));
     button.classList.remove("is-popping");
     void button.offsetWidth;

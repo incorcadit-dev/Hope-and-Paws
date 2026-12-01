@@ -218,6 +218,7 @@ async function buyTreat(treatId, button) {
 
 function showSponsors() {
   const percent = Math.min(100, Math.round((pet.sponsors / pet.sponsors_goal) * 100));
+  document.querySelector(".sponsor .section-title").textContent = pet.is_sponsor ? `You sponsor ${pet.name}` : `Sponsor ${pet.name}`;
   document.querySelector(".progress__count").textContent = `${pet.sponsors} of ${pet.sponsors_goal} monthly sponsors`;
   document.querySelector(".progress__percent").textContent = `${percent}%`;
   document.querySelector(".progress__fill").style.width = `${percent}%`;
@@ -228,8 +229,7 @@ function showSponsors() {
 
   const button = document.querySelector(".sponsor__button");
   if (pet.is_sponsor) {
-    button.textContent = `You sponsor ${pet.name}`;
-    button.disabled = true;
+    button.textContent = "Cancel sponsorship";
   } else {
     button.innerHTML = `Sponsor ${escapeHtml(pet.name)} ${HEART}`;
   }
@@ -240,11 +240,19 @@ async function sponsorPet() {
     window.location.href = "login.html";
     return;
   }
-  if (!confirm(`Become a monthly sponsor of ${pet.name}?`)) return;
-  const data = await api(`/api/pets/${slug}/sponsor`, { method: "POST" });
-  pet.sponsors = data.sponsors;
-  pet.is_sponsor = true;
-  showSponsors();
+  const question = pet.is_sponsor ? `Stop sponsoring ${pet.name}?` : `Become a monthly sponsor of ${pet.name}?`;
+  if (!confirm(question)) return;
+  const button = document.querySelector(".sponsor__button");
+  button.disabled = true;
+  try {
+    const data = await api(`/api/pets/${slug}/sponsor`, { method: "POST" });
+    pet.sponsors = data.sponsors;
+    pet.is_sponsor = data.is_sponsor;
+    showSponsors();
+  } catch (error) {
+    alert(error.message);
+  }
+  button.disabled = false;
 }
 
 async function loadPet() {
@@ -275,6 +283,7 @@ async function loadPet() {
   showSponsors();
   animateIn(main.querySelectorAll(".pet-hero, .story, .shop__head, .sponsor__band"), 0);
   animateIn(main.querySelectorAll(".treat"));
+  scrollToHash();
 }
 
 document.addEventListener("balancechange", () => {

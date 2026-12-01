@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Catalog · Hope &amp; Paws</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -41,11 +42,11 @@
         >
       </nav>
       <div class="acc__info">
-        <div class="profile-content">
+        <div class="profile-content" hidden>
           <div class="balance">
             <img src="./assets/icons/wag-coin.svg" alt="" class="wag-coin" />
             <div class="balance__wrapper">
-              <div class="balance-number fs-16 fw-bold tnum">1,240</div>
+              <div class="balance-number fs-16 fw-bold tnum"></div>
               <div class="wags fs-13 fw-semibold">wags</div>
             </div>
             <button
@@ -56,9 +57,7 @@
               <img src="./assets/icons/plus.svg" alt="" />
             </button>
           </div>
-          <div class="avatar fs-15 fw-bold">
-            <div>HP</div>
-          </div>
+          <button type="button" class="avatar fs-15 fw-bold" aria-label="Log out" title="Log out"></button>
         </div>
       </div>
     </header>
@@ -149,109 +148,11 @@
           Ranked by Wags spent on treats and toys this month.
         </p>
       </div>
-      <ol class="leaderboard">
-        <li class="leaderboard__row leaderboard__row--top">
-          <span
-            class="leaderboard__avatar leaderboard__avatar--gold"
-            aria-hidden="true"
-            >SM</span
-          >
-          <div class="leaderboard__person">
-            <p class="leaderboard__name">Sarah M.</p>
-            <p class="leaderboard__meta">
-              38 treats<span class="leaderboard__note"> · Luna's top fan</span>
-            </p>
-          </div>
-          <div class="leaderboard__spent">
-            <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
-              2,480
-            </div>
-          </div>
-        </li>
-        <li class="leaderboard__row">
-          <span
-            class="leaderboard__avatar leaderboard__avatar--blue"
-            aria-hidden="true"
-            >TP</span
-          >
-          <div class="leaderboard__person">
-            <p class="leaderboard__name">Team Pawsome</p>
-            <p class="leaderboard__meta">
-              31 treats<span class="leaderboard__note"> · Office crew</span>
-            </p>
-          </div>
-          <div class="leaderboard__spent">
-            <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
-              1,960
-            </div>
-          </div>
-        </li>
-        <li class="leaderboard__row">
-          <span
-            class="leaderboard__avatar leaderboard__avatar--peach"
-            aria-hidden="true"
-            >DK</span
-          >
-          <div class="leaderboard__person">
-            <p class="leaderboard__name">David K.</p>
-            <p class="leaderboard__meta">
-              24 treats<span class="leaderboard__note"> · Rocky's top fan</span>
-            </p>
-          </div>
-          <div class="leaderboard__spent">
-            <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
-              1,540
-            </div>
-          </div>
-        </li>
-        <li class="leaderboard__row">
-          <span
-            class="leaderboard__avatar leaderboard__avatar--lavender"
-            aria-hidden="true"
-            >OR</span
-          >
-          <div class="leaderboard__person">
-            <p class="leaderboard__name">Olivia R.</p>
-            <p class="leaderboard__meta">
-              19 treats<span class="leaderboard__note"> · Milo's top fan</span>
-            </p>
-          </div>
-          <div class="leaderboard__spent">
-            <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
-              1,210
-            </div>
-          </div>
-        </li>
-        <li class="leaderboard__row">
-          <span
-            class="leaderboard__avatar leaderboard__avatar--sage"
-            aria-hidden="true"
-            >KJ</span
-          >
-          <div class="leaderboard__person">
-            <p class="leaderboard__name">Kim &amp; Joe</p>
-            <p class="leaderboard__meta">
-              15 treats<span class="leaderboard__note"> · Family account</span>
-            </p>
-          </div>
-          <div class="leaderboard__spent">
-            <div class="leaderboard__amount">
-              <img src="./assets/icons/wag-coin.svg" alt="Wags" />
-              980
-            </div>
-          </div>
-        </li>
-      </ol>
-      <div class="your-rank">
+      <ol class="leaderboard"></ol>
+      <div class="your-rank" hidden>
         <div class="your-rank__message">
           <span class="your-rank__icon" aria-hidden="true"></span>
-          <p class="fs-14 fw-semibold text-navy">
-            You've spent 640 Wags this month. Spend 340 more to reach the top 5.
-          </p>
+          <p class="fs-14 fw-semibold text-navy"></p>
         </div>
         <a href="pet.html?pet=luna" class="your-rank__link fs-14 fw-bold text-coral-deep">
           Visit treat shop
@@ -286,9 +187,7 @@
             </div>
             <div class="footer__column">
               <p class="footer__label">Contact</p>
-              <a href="#" class="footer__link">Instagram</a>
-              <a href="#" class="footer__link">TikTok</a>
-              <a href="#" class="footer__link">Facebook</a>
+              <a href="https://github.com/incorcadit-dev/Hope-and-Paws" class="footer__link">GitHub</a>
               <a href="mailto:hello@hopeandpaws.org" class="footer__link">
                 <span class="footer__email-short">Email us</span>
                 <span class="footer__email-full">hello@hopeandpaws.org</span>
@@ -322,7 +221,6 @@
         </div>
         <div class="footer__bottom">
           <p>© 2026 Hope &amp; Paws</p>
-          <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
         </div>
       </div>
     </footer>

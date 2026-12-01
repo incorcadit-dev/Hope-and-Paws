@@ -14,6 +14,10 @@ form.addEventListener("submit", async (event) => {
     email: form.querySelector('[name="email"]').value,
     password: form.querySelector('[name="password"]').value,
   };
+  const rememberInput = form.querySelector('[name="remember"]');
+  if (rememberInput) {
+    body.remember = rememberInput.checked;
+  }
   if (nameInput) {
     body.name = nameInput.value;
   }

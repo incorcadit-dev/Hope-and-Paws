@@ -1,10 +1,10 @@
-# Фото угощений
+# Treat photos
 
-Снимки найдены через Openverse (openverse.org), уменьшены до 700 px.
-CC BY 2.0 — можно использовать, если указан автор: https://creativecommons.org/licenses/by/2.0/
-CC0 — без ограничений: https://creativecommons.org/publicdomain/zero/1.0/
+Photos were found through Openverse (openverse.org) and resized to 700 px.
+CC BY 2.0 — free to use with attribution: https://creativecommons.org/licenses/by/2.0/
+CC0 — no restrictions: https://creativecommons.org/publicdomain/zero/1.0/
 
-| Файл | Автор | Лицензия | Источник |
+| File | Author | License | Source |
 |---|---|---|---|
 | tuna-bites.jpg | Yandle | CC BY 2.0 | https://www.flickr.com/photos/13316988@N00/358335776 |
 | salmon-crunch.jpg | adactio | CC BY 2.0 | https://www.flickr.com/photos/74105777@N00/30956824 |

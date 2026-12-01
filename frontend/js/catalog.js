@@ -66,6 +66,20 @@ async function loadPets() {
   animateIn(box.querySelectorAll(".card"));
 }
 
+function setupNav() {
+  const links = [...document.querySelectorAll(".nav__link")];
+  const update = () => {
+    let current = links[0];
+    links.forEach((link) => {
+      const section = document.querySelector(link.getAttribute("href"));
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.25) current = link;
+    });
+    links.forEach((link) => link.classList.toggle("nav__link--active", link === current));
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
 function setupFilters() {
   const buttons = document.querySelectorAll(".hero__filters .btn");
   buttons.forEach((button) => {
@@ -104,15 +118,20 @@ function leaderboardRow(person, index) {
 }
 
 async function loadLeaderboard() {
+  const list = document.querySelector(".leaderboard");
   let data = null;
   try {
     data = await api("/api/leaderboard");
   } catch (error) {
+    list.innerHTML = '<li class="leaderboard__empty">Can\'t load the leaderboard.</li>';
     return;
   }
   if (data.top.length > 0) {
-    document.querySelector(".leaderboard").innerHTML = data.top.map(leaderboardRow).join("");
+    list.innerHTML = data.top.map(leaderboardRow).join("");
+  } else {
+    list.innerHTML = '<li class="leaderboard__empty">No treats bought this month yet. Be the first!</li>';
   }
+  document.querySelector(".your-rank").hidden = false;
 
   const message = document.querySelector(".your-rank__message p");
   if (data.me === null) {
@@ -125,7 +144,8 @@ async function loadLeaderboard() {
 }
 
 setupFilters();
-headerReady.then(() => {
-  loadPets();
-  loadLeaderboard();
+setupNav();
+headerReady.then(async () => {
+  await Promise.all([loadPets(), loadLeaderboard()]);
+  scrollToHash();
 });

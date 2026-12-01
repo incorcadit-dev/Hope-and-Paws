@@ -311,7 +311,7 @@ def fill_database(db):
     cat_treats = treats_by_species["cat"]
     cozy_bed = next(treat for treat in cat_treats if treat.name == "Cozy Bed")
     db.add(Purchase(user_id=demo.id, pet_id=luna.id, treat_id=cozy_bed.id, price=cozy_bed.price))
-    buy_until(db, demo, pets["pepper"], cat_treats, 600, rng)
+    buy_until(db, demo, pets["pepper"], cat_treats[:3], 600, rng)
     db.commit()
 
 
